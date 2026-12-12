@@ -32,6 +32,7 @@ namespace Spotify
             ref string? market,
             ref int? limit,
             ref int? offset,
+            ref bool? bestMatch,
             ref global::Spotify.SearchIncludeExternal? includeExternal);
         partial void PrepareSearchRequest(
             global::System.Net.Http.HttpClient httpClient,
@@ -41,6 +42,7 @@ namespace Spotify
             string? market,
             int? limit,
             int? offset,
+            bool? bestMatch,
             global::Spotify.SearchIncludeExternal? includeExternal);
         partial void ProcessSearchResponse(
             global::System.Net.Http.HttpClient httpClient,
@@ -87,9 +89,12 @@ namespace Spotify
         /// </param>
         /// <param name="offset">
         /// The index of the first result to return. Use<br/>
-        /// with limit to get the next page of search results.<br/>
+        /// with limit to get the next page of search results. The sum of offset and limit cannot exceed 1000.<br/>
         /// Default Value: 0<br/>
         /// Example: 5
+        /// </param>
+        /// <param name="bestMatch">
+        /// Default Value: false
         /// </param>
         /// <param name="includeExternal">
         /// If `include_external=audio` is specified it signals that the client can play externally hosted audio content, and marks<br/>
@@ -104,6 +109,7 @@ namespace Spotify
             string? market = default,
             int? limit = default,
             int? offset = default,
+            bool? bestMatch = default,
             global::Spotify.SearchIncludeExternal? includeExternal = default,
             global::Spotify.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
@@ -114,6 +120,7 @@ namespace Spotify
                 market: market,
                 limit: limit,
                 offset: offset,
+                bestMatch: bestMatch,
                 includeExternal: includeExternal,
                 requestOptions: requestOptions,
                 cancellationToken: cancellationToken
@@ -157,9 +164,12 @@ namespace Spotify
         /// </param>
         /// <param name="offset">
         /// The index of the first result to return. Use<br/>
-        /// with limit to get the next page of search results.<br/>
+        /// with limit to get the next page of search results. The sum of offset and limit cannot exceed 1000.<br/>
         /// Default Value: 0<br/>
         /// Example: 5
+        /// </param>
+        /// <param name="bestMatch">
+        /// Default Value: false
         /// </param>
         /// <param name="includeExternal">
         /// If `include_external=audio` is specified it signals that the client can play externally hosted audio content, and marks<br/>
@@ -174,6 +184,7 @@ namespace Spotify
             string? market = default,
             int? limit = default,
             int? offset = default,
+            bool? bestMatch = default,
             global::Spotify.SearchIncludeExternal? includeExternal = default,
             global::Spotify.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
@@ -187,6 +198,7 @@ namespace Spotify
                 market: ref market,
                 limit: ref limit,
                 offset: ref offset,
+                bestMatch: ref bestMatch,
                 includeExternal: ref includeExternal);
 
 
@@ -221,6 +233,7 @@ namespace Spotify
                                 .AddOptionalParameter("market", market)
                                 .AddOptionalParameter("limit", limit?.ToString())
                                 .AddOptionalParameter("offset", offset?.ToString())
+                                .AddOptionalParameter("best_match", bestMatch?.ToString().ToLowerInvariant())
                                 .AddOptionalParameter("include_external", includeExternal?.ToValueString())
                                 ;
                             var __path = __pathBuilder.ToString();
@@ -268,6 +281,7 @@ namespace Spotify
                     market: market,
                     limit: limit,
                     offset: offset,
+                    bestMatch: bestMatch,
                     includeExternal: includeExternal);
 
                 return __httpRequest;
@@ -447,24 +461,61 @@ namespace Spotify
                                 retryReason: global::System.String.Empty,
                                 cancellationToken: __effectiveCancellationToken)).ConfigureAwait(false);
                 }
+                            // The request contains malformed data in path, query parameters, or body.
+                            if ((int)__response.StatusCode == 400)
+                            {
+                                string? __content_400 = null;
+                                global::System.Exception? __exception_400 = null;
+                                global::Spotify.SearchResponse2? __value_400 = null;
+                                try
+                                {
+                                    if (__effectiveReadResponseAsString)
+                                    {
+                                        __content_400 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+                                        __value_400 = __content_400 is not { Length: > 0 } ? null : global::Spotify.SearchResponse2.FromJson(__content_400, JsonSerializerContext);
+                                    }
+                                    else
+                                    {
+                                        __content_400 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+
+                                        __value_400 = __content_400 is not { Length: > 0 } ? null : global::Spotify.SearchResponse2.FromJson(__content_400, JsonSerializerContext);
+                                    }
+                                }
+                                catch (global::System.Exception __ex)
+                                {
+                                    __exception_400 = __ex;
+                                }
+
+
+                                throw global::Spotify.ApiException<global::Spotify.SearchResponse2>.Create(
+                                    statusCode: __response.StatusCode,
+                                    message: __content_400 is { Length: > 0 } ? __content_400 : __response.ReasonPhrase ?? string.Empty,
+                                    innerException: __exception_400,
+                                    responseBody: __content_400,
+                                    responseObject: __value_400,
+                                    responseHeaders: global::System.Linq.Enumerable.ToDictionary(
+                                        __response.Headers,
+                                        h => h.Key,
+                                        h => h.Value));
+                            }
                             // Bad or expired token. This can happen if the user revoked a token or the access token has expired. You should re-authenticate the user.
                             if ((int)__response.StatusCode == 401)
                             {
                                 string? __content_401 = null;
                                 global::System.Exception? __exception_401 = null;
-                                global::Spotify.SearchResponse2? __value_401 = null;
+                                global::Spotify.SearchResponse3? __value_401 = null;
                                 try
                                 {
                                     if (__effectiveReadResponseAsString)
                                     {
                                         __content_401 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_401 = __content_401 is not { Length: > 0 } ? null : global::Spotify.SearchResponse2.FromJson(__content_401, JsonSerializerContext);
+                                        __value_401 = __content_401 is not { Length: > 0 } ? null : global::Spotify.SearchResponse3.FromJson(__content_401, JsonSerializerContext);
                                     }
                                     else
                                     {
                                         __content_401 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
 
-                                        __value_401 = __content_401 is not { Length: > 0 } ? null : global::Spotify.SearchResponse2.FromJson(__content_401, JsonSerializerContext);
+                                        __value_401 = __content_401 is not { Length: > 0 } ? null : global::Spotify.SearchResponse3.FromJson(__content_401, JsonSerializerContext);
                                     }
                                 }
                                 catch (global::System.Exception __ex)
@@ -473,7 +524,7 @@ namespace Spotify
                                 }
 
 
-                                throw global::Spotify.ApiException<global::Spotify.SearchResponse2>.Create(
+                                throw global::Spotify.ApiException<global::Spotify.SearchResponse3>.Create(
                                     statusCode: __response.StatusCode,
                                     message: __content_401 is { Length: > 0 } ? __content_401 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_401,
@@ -489,19 +540,19 @@ namespace Spotify
                             {
                                 string? __content_403 = null;
                                 global::System.Exception? __exception_403 = null;
-                                global::Spotify.SearchResponse3? __value_403 = null;
+                                global::Spotify.SearchResponse4? __value_403 = null;
                                 try
                                 {
                                     if (__effectiveReadResponseAsString)
                                     {
                                         __content_403 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_403 = __content_403 is not { Length: > 0 } ? null : global::Spotify.SearchResponse3.FromJson(__content_403, JsonSerializerContext);
+                                        __value_403 = __content_403 is not { Length: > 0 } ? null : global::Spotify.SearchResponse4.FromJson(__content_403, JsonSerializerContext);
                                     }
                                     else
                                     {
                                         __content_403 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
 
-                                        __value_403 = __content_403 is not { Length: > 0 } ? null : global::Spotify.SearchResponse3.FromJson(__content_403, JsonSerializerContext);
+                                        __value_403 = __content_403 is not { Length: > 0 } ? null : global::Spotify.SearchResponse4.FromJson(__content_403, JsonSerializerContext);
                                     }
                                 }
                                 catch (global::System.Exception __ex)
@@ -510,7 +561,7 @@ namespace Spotify
                                 }
 
 
-                                throw global::Spotify.ApiException<global::Spotify.SearchResponse3>.Create(
+                                throw global::Spotify.ApiException<global::Spotify.SearchResponse4>.Create(
                                     statusCode: __response.StatusCode,
                                     message: __content_403 is { Length: > 0 } ? __content_403 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_403,
@@ -526,19 +577,19 @@ namespace Spotify
                             {
                                 string? __content_429 = null;
                                 global::System.Exception? __exception_429 = null;
-                                global::Spotify.SearchResponse4? __value_429 = null;
+                                global::Spotify.SearchResponse5? __value_429 = null;
                                 try
                                 {
                                     if (__effectiveReadResponseAsString)
                                     {
                                         __content_429 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_429 = __content_429 is not { Length: > 0 } ? null : global::Spotify.SearchResponse4.FromJson(__content_429, JsonSerializerContext);
+                                        __value_429 = __content_429 is not { Length: > 0 } ? null : global::Spotify.SearchResponse5.FromJson(__content_429, JsonSerializerContext);
                                     }
                                     else
                                     {
                                         __content_429 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
 
-                                        __value_429 = __content_429 is not { Length: > 0 } ? null : global::Spotify.SearchResponse4.FromJson(__content_429, JsonSerializerContext);
+                                        __value_429 = __content_429 is not { Length: > 0 } ? null : global::Spotify.SearchResponse5.FromJson(__content_429, JsonSerializerContext);
                                     }
                                 }
                                 catch (global::System.Exception __ex)
@@ -547,7 +598,7 @@ namespace Spotify
                                 }
 
 
-                                throw global::Spotify.ApiException<global::Spotify.SearchResponse4>.Create(
+                                throw global::Spotify.ApiException<global::Spotify.SearchResponse5>.Create(
                                     statusCode: __response.StatusCode,
                                     message: __content_429 is { Length: > 0 } ? __content_429 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_429,

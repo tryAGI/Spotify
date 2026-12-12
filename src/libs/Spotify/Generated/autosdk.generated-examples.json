@@ -48,7 +48,7 @@
       "Order": 5,
       "Title": "Create Playlist",
       "Slug": "create-playlist",
-      "Description": "Create a playlist for the current Spotify user. (The playlist will be empty until\nyou [add tracks](/documentation/web-api/reference/add-tracks-to-playlist).)\nEach user is generally limited to a maximum of 11000 playlists.",
+      "Description": "Create a playlist for the current Spotify user. (The playlist will be empty until\nyou [add tracks](/documentation/web-api/reference/add-items-to-playlist).)\nEach user is generally limited to a maximum of 11000 playlists.",
       "Language": "csharp",
       "Code": "using var client = new SpotifyClient(apiKey);\n\nvar request = global::System.Text.Json.JsonSerializer.Deserialize\u003Cglobal::Spotify.CreatePlaylistRequest\u003E(\n    @\u0022{\n  \u0022\u0022name\u0022\u0022: \u0022\u0022New Playlist\u0022\u0022,\n  \u0022\u0022description\u0022\u0022: \u0022\u0022New playlist description\u0022\u0022,\n  \u0022\u0022public\u0022\u0022: false\n}\u0022)!;\n\nvar response = await client.Playlists.CreatePlaylistAsync(\n    request: request\n);",
       "Format": "sdk",

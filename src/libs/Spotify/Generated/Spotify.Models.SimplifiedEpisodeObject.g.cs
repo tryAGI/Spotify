@@ -145,7 +145,7 @@ namespace Spotify
         ///
         /// </summary>
         public TResult? Match<TResult>(
-            global::System.Func<global::Spotify.EpisodeBase, TResult>? @base = null,
+            global::System.Func<global::Spotify.EpisodeBase?, TResult>? @base = null,
             global::System.Func<object, TResult>? simplifiedEpisodeObjectVariant2 = null,
             bool validate = true)
         {
@@ -170,7 +170,7 @@ namespace Spotify
         ///
         /// </summary>
         public void Match(
-            global::System.Action<global::Spotify.EpisodeBase>? @base = null,
+            global::System.Action<global::Spotify.EpisodeBase?>? @base = null,
 
             global::System.Action<object>? simplifiedEpisodeObjectVariant2 = null,
             bool validate = true)
@@ -194,7 +194,7 @@ namespace Spotify
         ///
         /// </summary>
         public void Switch(
-            global::System.Action<global::Spotify.EpisodeBase>? @base = null,
+            global::System.Action<global::Spotify.EpisodeBase?>? @base = null,
             global::System.Action<object>? simplifiedEpisodeObjectVariant2 = null,
             bool validate = true)
         {

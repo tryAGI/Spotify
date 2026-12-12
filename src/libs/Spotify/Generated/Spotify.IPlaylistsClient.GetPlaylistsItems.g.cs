@@ -7,7 +7,7 @@ namespace Spotify
         /// <summary>
         /// Get Playlist Items<br/>
         /// Get full details of the items of a playlist owned by a Spotify user.<br/>
-        /// **Note**: This endpoint is only accessible for playlists owned by the current user or playlists the user is a collaborator of. A `403 Forbidden` status code will be returned if the user is neither the owner nor a collaborator of the playlist.
+        /// Spotify-owned editorial playlists return `404 Not Found`.
         /// </summary>
         /// <param name="playlistId">
         /// The [Spotify ID](/documentation/web-api/concepts/spotify-uris-ids) of the playlist.<br/>
@@ -34,8 +34,8 @@ namespace Spotify
         /// Example: items(added_by.id,track(name,href,album(name,href)))
         /// </param>
         /// <param name="limit">
-        /// The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.<br/>
-        /// Default Value: 20<br/>
+        /// The maximum number of items to return. Default: 100. Minimum: 1. Maximum: 100.<br/>
+        /// Default Value: 100<br/>
         /// Example: 10
         /// </param>
         /// <param name="offset">
@@ -63,7 +63,7 @@ namespace Spotify
         /// <summary>
         /// Get Playlist Items<br/>
         /// Get full details of the items of a playlist owned by a Spotify user.<br/>
-        /// **Note**: This endpoint is only accessible for playlists owned by the current user or playlists the user is a collaborator of. A `403 Forbidden` status code will be returned if the user is neither the owner nor a collaborator of the playlist.
+        /// Spotify-owned editorial playlists return `404 Not Found`.
         /// </summary>
         /// <param name="playlistId">
         /// The [Spotify ID](/documentation/web-api/concepts/spotify-uris-ids) of the playlist.<br/>
@@ -90,8 +90,8 @@ namespace Spotify
         /// Example: items(added_by.id,track(name,href,album(name,href)))
         /// </param>
         /// <param name="limit">
-        /// The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.<br/>
-        /// Default Value: 20<br/>
+        /// The maximum number of items to return. Default: 100. Minimum: 1. Maximum: 100.<br/>
+        /// Default Value: 100<br/>
         /// Example: 10
         /// </param>
         /// <param name="offset">

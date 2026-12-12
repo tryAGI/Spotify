@@ -36,27 +36,11 @@ namespace Spotify
         public global::Spotify.ExternalIdObject? ExternalIds { get; set; }
 
         /// <summary>
-        /// **Deprecated** The array is always empty.<br/>
-        /// Example: []
-        /// </summary>
-        /// <example>[]</example>
-        [global::System.Text.Json.Serialization.JsonPropertyName("genres")]
-        [global::System.Obsolete("This property marked as deprecated.")]
-        public global::System.Collections.Generic.IList<string>? Genres { get; set; }
-
-        /// <summary>
         /// The label associated with the album.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("label")]
         [global::System.Obsolete("This property marked as deprecated.")]
         public string? Label { get; set; }
-
-        /// <summary>
-        /// The popularity of the album. The value will be between 0 and 100, with 100 being the most popular.
-        /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("popularity")]
-        [global::System.Obsolete("This property marked as deprecated.")]
-        public int? Popularity { get; set; }
 
         /// <summary>
         /// Raw JSON properties that are not explicitly defined in the schema
@@ -76,22 +60,17 @@ namespace Spotify
         /// <param name="copyrights">
         /// The copyright statements of the album.
         /// </param>
-        /// <param name="externalIds">
-        /// Known external IDs for the album.
-        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public AlbumObjectVariant2(
             global::System.Collections.Generic.IList<global::Spotify.SimplifiedArtistObject>? artists,
             global::Spotify.PagingSimplifiedTrackObject? tracks,
-            global::System.Collections.Generic.IList<global::Spotify.CopyrightObject>? copyrights,
-            global::Spotify.ExternalIdObject? externalIds)
+            global::System.Collections.Generic.IList<global::Spotify.CopyrightObject>? copyrights)
         {
             this.Artists = artists;
             this.Tracks = tracks;
             this.Copyrights = copyrights;
-            this.ExternalIds = externalIds;
         }
 
         /// <summary>

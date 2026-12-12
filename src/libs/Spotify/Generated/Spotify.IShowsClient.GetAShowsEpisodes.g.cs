@@ -6,7 +6,7 @@ namespace Spotify
     {
         /// <summary>
         /// Get Show Episodes<br/>
-        /// Get Spotify catalog information about an show’s episodes. Optional parameters can be used to limit the number of episodes returned.
+        /// Get episodes for a podcast or chapters for an audiobook.
         /// </summary>
         /// <param name="id">
         /// The [Spotify ID](/documentation/web-api/concepts/spotify-uris-ids)<br/>
@@ -35,7 +35,7 @@ namespace Spotify
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Spotify.ApiException"></exception>
-        global::System.Threading.Tasks.Task<global::Spotify.PagingSimplifiedEpisodeObject> GetAShowsEpisodesAsync(
+        global::System.Threading.Tasks.Task<global::Spotify.PagingShowEpisodes> GetAShowsEpisodesAsync(
             string id,
             string? market = default,
             int? limit = default,
@@ -44,7 +44,7 @@ namespace Spotify
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Get Show Episodes<br/>
-        /// Get Spotify catalog information about an show’s episodes. Optional parameters can be used to limit the number of episodes returned.
+        /// Get episodes for a podcast or chapters for an audiobook.
         /// </summary>
         /// <param name="id">
         /// The [Spotify ID](/documentation/web-api/concepts/spotify-uris-ids)<br/>
@@ -73,7 +73,7 @@ namespace Spotify
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Spotify.ApiException"></exception>
-        global::System.Threading.Tasks.Task<global::Spotify.AutoSDKHttpResponse<global::Spotify.PagingSimplifiedEpisodeObject>> GetAShowsEpisodesAsResponseAsync(
+        global::System.Threading.Tasks.Task<global::Spotify.AutoSDKHttpResponse<global::Spotify.PagingShowEpisodes>> GetAShowsEpisodesAsResponseAsync(
             string id,
             string? market = default,
             int? limit = default,

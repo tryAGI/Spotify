@@ -9,6 +9,12 @@ namespace Spotify
     public sealed partial class SearchResponse
     {
         /// <summary>
+        /// When `best_match=true`, returns at most one item matching the query across all requested item types.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("best_match")]
+        public global::Spotify.SearchResponseBestMatch? BestMatch { get; set; }
+
+        /// <summary>
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("tracks")]
@@ -66,6 +72,9 @@ namespace Spotify
         /// <summary>
         /// Initializes a new instance of the <see cref="SearchResponse" /> class.
         /// </summary>
+        /// <param name="bestMatch">
+        /// When `best_match=true`, returns at most one item matching the query across all requested item types.
+        /// </param>
         /// <param name="tracks"></param>
         /// <param name="artists"></param>
         /// <param name="albums"></param>
@@ -77,6 +86,7 @@ namespace Spotify
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public SearchResponse(
+            global::Spotify.SearchResponseBestMatch? bestMatch,
             global::Spotify.PagingTrackObject? tracks,
             global::Spotify.PagingArtistObject? artists,
             global::Spotify.PagingSimplifiedAlbumObject? albums,
@@ -85,6 +95,7 @@ namespace Spotify
             global::Spotify.PagingSimplifiedEpisodeObject? episodes,
             global::Spotify.PagingSimplifiedAudiobookObject? audiobooks)
         {
+            this.BestMatch = bestMatch;
             this.Tracks = tracks;
             this.Artists = artists;
             this.Albums = albums;

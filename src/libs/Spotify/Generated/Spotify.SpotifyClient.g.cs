@@ -4,10 +4,9 @@
 namespace Spotify
 {
     /// <summary>
-    /// You can use Spotify's Web API to discover music and podcasts, manage your Spotify library, control audio playback, and much more. Browse our available Web API endpoints using the sidebar at left, or via the navigation bar on top of this page on smaller screens.<br/>
-    /// In order to make successful Web API requests your app will need a valid access token. One can be obtained through &lt;a href="https://developer.spotify.com/documentation/general/guides/authorization-guide/"&gt;OAuth 2.0&lt;/a&gt;.<br/>
-    /// The base URI for all Web API requests is `https://api.spotify.com/v1`.<br/>
-    /// Need help? See our &lt;a href="https://developer.spotify.com/documentation/web-api/guides/"&gt;Web API guides&lt;/a&gt; for more information, or visit the &lt;a href="https://community.spotify.com/t5/Spotify-for-Developers/bd-p/Spotify_Developer"&gt;Spotify for Developers community forum&lt;/a&gt; to ask questions and connect with other developers.<br/>
+    /// This OpenAPI specification describes the Personal tier of the Spotify Web API. Use it for apps on the Personal tier and as the default when the tier is unknown. A Client ID alone does not identify the tier. To check it, select the app in the [Developer Dashboard](https://developer.spotify.com/dashboard).<br/>
+    /// Web API requests need a valid access token obtained through [OAuth 2.0](https://developer.spotify.com/personal/documentation/web-api/concepts/authorization). The base URI is `https://api.spotify.com/v1`.<br/>
+    /// See [Access tiers](https://developer.spotify.com/documentation/web-api/concepts/access-tiers) to compare Personal and Business. For more information, see the [Personal Web API docs](https://developer.spotify.com/personal/documentation/web-api) or visit the [Spotify for Developers community forum](https://community.spotify.com/t5/Spotify-for-Developers/bd-p/Spotify_Developer).<br/>
     /// If no httpClient is provided, a new one will be created.<br/>
     /// If no baseUri is provided, the default baseUri from OpenAPI spec will be used.
     /// </summary>

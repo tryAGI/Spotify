@@ -1,3 +1,4 @@
+#pragma warning disable CS0618 // Type or member is obsolete
 
 #nullable enable
 
@@ -6,141 +7,289 @@ namespace Spotify
     /// <summary>
     ///
     /// </summary>
-    public sealed partial class CurrentlyPlayingContextObject
+    public readonly partial struct CurrentlyPlayingContextObject : global::System.IEquatable<CurrentlyPlayingContextObject>
     {
         /// <summary>
-        /// The device that is currently active.
+        ///
         /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("device")]
-        public global::Spotify.DeviceObject? Device { get; set; }
-
-        /// <summary>
-        /// off, track, context
-        /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("repeat_state")]
-        public string? RepeatState { get; set; }
-
-        /// <summary>
-        /// If shuffle is on or off.
-        /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("shuffle_state")]
-        public bool? ShuffleState { get; set; }
-
-        /// <summary>
-        /// A Context Object. Can be `null`.
-        /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("context")]
-        public global::Spotify.ContextObject? Context { get; set; }
-
-        /// <summary>
-        /// Unix Millisecond Timestamp when playback state was last changed (play, pause, skip, scrub, new song, etc.).
-        /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("timestamp")]
-        public long? Timestamp { get; set; }
-
-        /// <summary>
-        /// Progress into the currently playing track or episode. Can be `null`.
-        /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("progress_ms")]
-        public int? ProgressMs { get; set; }
-
-        /// <summary>
-        /// If something is currently playing, return `true`.
-        /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("is_playing")]
-        public bool? IsPlaying { get; set; }
-
-        /// <summary>
-        /// The currently playing track or episode. Can be `null`.
-        /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("item")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Spotify.JsonConverters.Item2JsonConverter))]
-        public global::Spotify.Item2? Item { get; set; }
-
-        /// <summary>
-        /// The object type of the currently playing item. Can be one of `track`, `episode`, `ad` or `unknown`.
-        /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("currently_playing_type")]
-        public string? CurrentlyPlayingType { get; set; }
-
-        /// <summary>
-        /// Allows to update the user interface based on which playback actions are available within the current context.
-        /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("actions")]
-        public global::Spotify.DisallowsObject? Actions { get; set; }
-
-        /// <summary>
-        /// Raw JSON properties that are not explicitly defined in the schema
-        /// </summary>
-        [global::System.Text.Json.Serialization.JsonExtensionData]
-        public global::System.Collections.Generic.IDictionary<string, global::System.Text.Json.JsonElement> AdditionalProperties { get; set; } = new global::System.Collections.Generic.Dictionary<string, global::System.Text.Json.JsonElement>();
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="CurrentlyPlayingContextObject" /> class.
-        /// </summary>
-        /// <param name="device">
-        /// The device that is currently active.
-        /// </param>
-        /// <param name="repeatState">
-        /// off, track, context
-        /// </param>
-        /// <param name="shuffleState">
-        /// If shuffle is on or off.
-        /// </param>
-        /// <param name="context">
-        /// A Context Object. Can be `null`.
-        /// </param>
-        /// <param name="timestamp">
-        /// Unix Millisecond Timestamp when playback state was last changed (play, pause, skip, scrub, new song, etc.).
-        /// </param>
-        /// <param name="progressMs">
-        /// Progress into the currently playing track or episode. Can be `null`.
-        /// </param>
-        /// <param name="isPlaying">
-        /// If something is currently playing, return `true`.
-        /// </param>
-        /// <param name="item">
-        /// The currently playing track or episode. Can be `null`.
-        /// </param>
-        /// <param name="currentlyPlayingType">
-        /// The object type of the currently playing item. Can be one of `track`, `episode`, `ad` or `unknown`.
-        /// </param>
-        /// <param name="actions">
-        /// Allows to update the user interface based on which playback actions are available within the current context.
-        /// </param>
-#if NET7_0_OR_GREATER
-        [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
+#if NET6_0_OR_GREATER
+        public global::Spotify.CurrentlyPlayingItemObject? Item { get; init; }
+#else
+        public global::Spotify.CurrentlyPlayingItemObject? Item { get; }
 #endif
-        public CurrentlyPlayingContextObject(
-            global::Spotify.DeviceObject? device,
-            string? repeatState,
-            bool? shuffleState,
-            global::Spotify.ContextObject? context,
-            long? timestamp,
-            int? progressMs,
-            bool? isPlaying,
-            global::Spotify.Item2? item,
-            string? currentlyPlayingType,
-            global::Spotify.DisallowsObject? actions)
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(Item))]
+#endif
+        public bool IsItem => Item != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickItem(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out global::Spotify.CurrentlyPlayingItemObject? value)
         {
-            this.Device = device;
-            this.RepeatState = repeatState;
-            this.ShuffleState = shuffleState;
-            this.Context = context;
-            this.Timestamp = timestamp;
-            this.ProgressMs = progressMs;
-            this.IsPlaying = isPlaying;
-            this.Item = item;
-            this.CurrentlyPlayingType = currentlyPlayingType;
-            this.Actions = actions;
+            value = Item;
+            return IsItem;
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="CurrentlyPlayingContextObject" /> class.
+        ///
         /// </summary>
-        public CurrentlyPlayingContextObject()
+        public global::Spotify.CurrentlyPlayingItemObject PickItem() => Item is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'Item' but the value was {ToString()}.");
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        public global::Spotify.CurrentlyPlayingContextObjectVariant2? CurrentlyPlayingContextObjectVariant2 { get; init; }
+#else
+        public global::Spotify.CurrentlyPlayingContextObjectVariant2? CurrentlyPlayingContextObjectVariant2 { get; }
+#endif
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(CurrentlyPlayingContextObjectVariant2))]
+#endif
+        public bool IsCurrentlyPlayingContextObjectVariant2 => CurrentlyPlayingContextObjectVariant2 != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickCurrentlyPlayingContextObjectVariant2(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out global::Spotify.CurrentlyPlayingContextObjectVariant2? value)
         {
+            value = CurrentlyPlayingContextObjectVariant2;
+            return IsCurrentlyPlayingContextObjectVariant2;
         }
 
+        /// <summary>
+        ///
+        /// </summary>
+        public global::Spotify.CurrentlyPlayingContextObjectVariant2 PickCurrentlyPlayingContextObjectVariant2() => CurrentlyPlayingContextObjectVariant2 is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'CurrentlyPlayingContextObjectVariant2' but the value was {ToString()}.");
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator CurrentlyPlayingContextObject(global::Spotify.CurrentlyPlayingItemObject value) => new CurrentlyPlayingContextObject((global::Spotify.CurrentlyPlayingItemObject?)value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator global::Spotify.CurrentlyPlayingItemObject?(CurrentlyPlayingContextObject @this) => @this.Item;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public CurrentlyPlayingContextObject(global::Spotify.CurrentlyPlayingItemObject? value)
+        {
+            Item = value;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static CurrentlyPlayingContextObject FromItem(global::Spotify.CurrentlyPlayingItemObject? value) => new CurrentlyPlayingContextObject(value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator CurrentlyPlayingContextObject(global::Spotify.CurrentlyPlayingContextObjectVariant2 value) => new CurrentlyPlayingContextObject((global::Spotify.CurrentlyPlayingContextObjectVariant2?)value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator global::Spotify.CurrentlyPlayingContextObjectVariant2?(CurrentlyPlayingContextObject @this) => @this.CurrentlyPlayingContextObjectVariant2;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public CurrentlyPlayingContextObject(global::Spotify.CurrentlyPlayingContextObjectVariant2? value)
+        {
+            CurrentlyPlayingContextObjectVariant2 = value;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static CurrentlyPlayingContextObject FromCurrentlyPlayingContextObjectVariant2(global::Spotify.CurrentlyPlayingContextObjectVariant2? value) => new CurrentlyPlayingContextObject(value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public CurrentlyPlayingContextObject(
+            global::Spotify.CurrentlyPlayingItemObject? item,
+            global::Spotify.CurrentlyPlayingContextObjectVariant2? currentlyPlayingContextObjectVariant2
+            )
+        {
+            Item = item;
+            CurrentlyPlayingContextObjectVariant2 = currentlyPlayingContextObjectVariant2;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public object? Object =>
+            CurrentlyPlayingContextObjectVariant2 as object ??
+            Item as object
+            ;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public override string? ToString() =>
+            Item?.ToString() ??
+            CurrentlyPlayingContextObjectVariant2?.ToString()
+            ;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool Validate()
+        {
+            return IsItem && IsCurrentlyPlayingContextObjectVariant2;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public TResult? Match<TResult>(
+            global::System.Func<global::Spotify.CurrentlyPlayingItemObject, TResult>? item = null,
+            global::System.Func<global::Spotify.CurrentlyPlayingContextObjectVariant2, TResult>? currentlyPlayingContextObjectVariant2 = null,
+            bool validate = true)
+        {
+            if (validate)
+            {
+                Validate();
+            }
+
+            if (Item is { } __value0 && item != null)
+            {
+                return item(__value0);
+            }
+            else if (CurrentlyPlayingContextObjectVariant2 is { } __value1 && currentlyPlayingContextObjectVariant2 != null)
+            {
+                return currentlyPlayingContextObjectVariant2(__value1);
+            }
+
+            return default(TResult);
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public void Match(
+            global::System.Action<global::Spotify.CurrentlyPlayingItemObject>? item = null,
+
+            global::System.Action<global::Spotify.CurrentlyPlayingContextObjectVariant2>? currentlyPlayingContextObjectVariant2 = null,
+            bool validate = true)
+        {
+            if (validate)
+            {
+                Validate();
+            }
+
+            if (Item is { } __value0)
+            {
+                item?.Invoke(__value0);
+            }
+            else if (CurrentlyPlayingContextObjectVariant2 is { } __value1)
+            {
+                currentlyPlayingContextObjectVariant2?.Invoke(__value1);
+            }
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public void Switch(
+            global::System.Action<global::Spotify.CurrentlyPlayingItemObject>? item = null,
+            global::System.Action<global::Spotify.CurrentlyPlayingContextObjectVariant2>? currentlyPlayingContextObjectVariant2 = null,
+            bool validate = true)
+        {
+            if (validate)
+            {
+                Validate();
+            }
+
+            if (Item is { } __value0)
+            {
+                item?.Invoke(__value0);
+            }
+            else if (CurrentlyPlayingContextObjectVariant2 is { } __value1)
+            {
+                currentlyPlayingContextObjectVariant2?.Invoke(__value1);
+            }
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public override int GetHashCode()
+        {
+            var fields = new object?[]
+            {
+                Item,
+                typeof(global::Spotify.CurrentlyPlayingItemObject),
+                CurrentlyPlayingContextObjectVariant2,
+                typeof(global::Spotify.CurrentlyPlayingContextObjectVariant2),
+            };
+            const int offset = unchecked((int)2166136261);
+            const int prime = 16777619;
+            static int HashCodeAggregator(int hashCode, object? value) => value == null
+                ? (hashCode ^ 0) * prime
+                : (hashCode ^ value.GetHashCode()) * prime;
+
+            return global::System.Linq.Enumerable.Aggregate(fields, offset, HashCodeAggregator);
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool Equals(CurrentlyPlayingContextObject other)
+        {
+            return
+                global::System.Collections.Generic.EqualityComparer<global::Spotify.CurrentlyPlayingItemObject?>.Default.Equals(Item, other.Item) &&
+                global::System.Collections.Generic.EqualityComparer<global::Spotify.CurrentlyPlayingContextObjectVariant2?>.Default.Equals(CurrentlyPlayingContextObjectVariant2, other.CurrentlyPlayingContextObjectVariant2)
+                ;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static bool operator ==(CurrentlyPlayingContextObject obj1, CurrentlyPlayingContextObject obj2)
+        {
+            return global::System.Collections.Generic.EqualityComparer<CurrentlyPlayingContextObject>.Default.Equals(obj1, obj2);
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static bool operator !=(CurrentlyPlayingContextObject obj1, CurrentlyPlayingContextObject obj2)
+        {
+            return !(obj1 == obj2);
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public override bool Equals(object? obj)
+        {
+            return obj is CurrentlyPlayingContextObject o && Equals(o);
+        }
     }
 }

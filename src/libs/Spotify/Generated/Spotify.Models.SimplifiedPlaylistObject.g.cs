@@ -9,6 +9,12 @@ namespace Spotify
     public sealed partial class SimplifiedPlaylistObject
     {
         /// <summary>
+        /// The playlist's primary color, if set.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("primary_color")]
+        public string? PrimaryColor { get; set; }
+
+        /// <summary>
         /// `true` if the owner allows other users to modify the playlist.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("collaborative")]
@@ -102,6 +108,9 @@ namespace Spotify
         /// <summary>
         /// Initializes a new instance of the <see cref="SimplifiedPlaylistObject" /> class.
         /// </summary>
+        /// <param name="primaryColor">
+        /// The playlist's primary color, if set.
+        /// </param>
         /// <param name="collaborative">
         /// `true` if the owner allows other users to modify the playlist.
         /// </param>
@@ -145,6 +154,7 @@ namespace Spotify
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public SimplifiedPlaylistObject(
+            string? primaryColor,
             bool? collaborative,
             string? description,
             global::Spotify.ExternalUrlObject? externalUrls,
@@ -159,6 +169,7 @@ namespace Spotify
             string? type,
             string? uri)
         {
+            this.PrimaryColor = primaryColor;
             this.Collaborative = collaborative;
             this.Description = description;
             this.ExternalUrls = externalUrls;
