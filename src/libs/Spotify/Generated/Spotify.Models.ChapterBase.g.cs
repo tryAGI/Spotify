@@ -11,15 +11,6 @@ namespace Spotify
     public sealed partial class ChapterBase
     {
         /// <summary>
-        /// A URL to a 30 second preview (MP3 format) of the chapter. `null` if not available.<br/>
-        /// Example: https://p.scdn.co/mp3-preview/2f37da1d4221f40b9d1a98cd191f4d6f1646ad17
-        /// </summary>
-        /// <example>https://p.scdn.co/mp3-preview/2f37da1d4221f40b9d1a98cd191f4d6f1646ad17</example>
-        [global::System.Text.Json.Serialization.JsonPropertyName("audio_preview_url")]
-        [global::System.Obsolete("This property marked as deprecated.")]
-        public string? AudioPreviewUrl { get; set; }
-
-        /// <summary>
         /// A list of the countries in which the chapter can be played, identified by their [ISO 3166-1 alpha-2](http://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) code.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("available_markets")]

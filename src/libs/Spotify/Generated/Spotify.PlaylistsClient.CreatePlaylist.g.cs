@@ -44,7 +44,7 @@ namespace Spotify
         /// <summary>
         /// Create Playlist<br/>
         /// Create a playlist for the current Spotify user. (The playlist will be empty until<br/>
-        /// you [add tracks](/documentation/web-api/reference/add-tracks-to-playlist).)<br/>
+        /// you [add tracks](/documentation/web-api/reference/add-items-to-playlist).)<br/>
         /// Each user is generally limited to a maximum of 11000 playlists.
         /// </summary>
         /// <param name="request"></param>
@@ -69,7 +69,7 @@ namespace Spotify
         /// <summary>
         /// Create Playlist<br/>
         /// Create a playlist for the current Spotify user. (The playlist will be empty until<br/>
-        /// you [add tracks](/documentation/web-api/reference/add-tracks-to-playlist).)<br/>
+        /// you [add tracks](/documentation/web-api/reference/add-items-to-playlist).)<br/>
         /// Each user is generally limited to a maximum of 11000 playlists.
         /// </summary>
         /// <param name="request"></param>
@@ -551,7 +551,7 @@ namespace Spotify
         /// <summary>
         /// Create Playlist<br/>
         /// Create a playlist for the current Spotify user. (The playlist will be empty until<br/>
-        /// you [add tracks](/documentation/web-api/reference/add-tracks-to-playlist).)<br/>
+        /// you [add tracks](/documentation/web-api/reference/add-items-to-playlist).)<br/>
         /// Each user is generally limited to a maximum of 11000 playlists.
         /// </summary>
         /// <param name="name">

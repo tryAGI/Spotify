@@ -9,7 +9,7 @@ namespace Spotify
     public sealed partial class AlbumRestrictionObject
     {
         /// <summary>
-        /// The reason for the restriction. Albums may be restricted if the content is not available in a given market, to the user's subscription type, or when the user's account is set to not play explicit content.<br/>
+        /// Albums may be restricted by market, subscription type, or explicit-content settings. `age_verification_required` means age verification is needed; `payment_required` means payment is needed to play the album.<br/>
         /// Additional reasons may be added in the future.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("reason")]
@@ -26,7 +26,7 @@ namespace Spotify
         /// Initializes a new instance of the <see cref="AlbumRestrictionObject" /> class.
         /// </summary>
         /// <param name="reason">
-        /// The reason for the restriction. Albums may be restricted if the content is not available in a given market, to the user's subscription type, or when the user's account is set to not play explicit content.<br/>
+        /// Albums may be restricted by market, subscription type, or explicit-content settings. `age_verification_required` means age verification is needed; `payment_required` means payment is needed to play the album.<br/>
         /// Additional reasons may be added in the future.
         /// </param>
 #if NET7_0_OR_GREATER

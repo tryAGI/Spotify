@@ -13,7 +13,7 @@ namespace Spotify
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("chapters")]
         [global::System.Text.Json.Serialization.JsonRequired]
-        public required global::System.Collections.Generic.IList<global::Spotify.ChapterObject> Chapters { get; set; }
+        public required global::System.Collections.Generic.IList<global::Spotify.OneOf<global::Spotify.ChapterObject?, global::Spotify.UnavailableBatchItem>> Chapters { get; set; }
 
         /// <summary>
         /// Raw JSON properties that are not explicitly defined in the schema
@@ -29,7 +29,7 @@ namespace Spotify
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public GetSeveralChaptersResponse(
-            global::System.Collections.Generic.IList<global::Spotify.ChapterObject> chapters)
+            global::System.Collections.Generic.IList<global::Spotify.OneOf<global::Spotify.ChapterObject?, global::Spotify.UnavailableBatchItem>> chapters)
         {
             this.Chapters = chapters ?? throw new global::System.ArgumentNullException(nameof(chapters));
         }

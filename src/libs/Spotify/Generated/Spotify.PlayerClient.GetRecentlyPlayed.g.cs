@@ -27,12 +27,14 @@ namespace Spotify
             };
         partial void PrepareGetRecentlyPlayedArguments(
             global::System.Net.Http.HttpClient httpClient,
+            ref string? market,
             ref int? limit,
             ref int? after,
             ref int? before);
         partial void PrepareGetRecentlyPlayedRequest(
             global::System.Net.Http.HttpClient httpClient,
             global::System.Net.Http.HttpRequestMessage httpRequestMessage,
+            string? market,
             int? limit,
             int? after,
             int? before);
@@ -50,6 +52,12 @@ namespace Spotify
         /// Get tracks from the current user's recently played tracks.<br/>
         /// _**Note**: Currently doesn't support podcast episodes._
         /// </summary>
+        /// <param name="market">
+        /// Omit `market` to request `available_markets`. Include it to omit those<br/>
+        /// lists. Playability metadata can be returned in either case.<br/>
+        /// The value does not filter the tracks in your listening history.<br/>
+        /// Example: SE
+        /// </param>
         /// <param name="limit">
         /// The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.<br/>
         /// Default Value: 20<br/>
@@ -70,6 +78,7 @@ namespace Spotify
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Spotify.ApiException"></exception>
         public async global::System.Threading.Tasks.Task<global::Spotify.CursorPagingPlayHistoryObject> GetRecentlyPlayedAsync(
+            string? market = default,
             int? limit = default,
             int? after = default,
             int? before = default,
@@ -77,6 +86,7 @@ namespace Spotify
             global::System.Threading.CancellationToken cancellationToken = default)
         {
             var __response = await GetRecentlyPlayedAsResponseAsync(
+                market: market,
                 limit: limit,
                 after: after,
                 before: before,
@@ -91,6 +101,12 @@ namespace Spotify
         /// Get tracks from the current user's recently played tracks.<br/>
         /// _**Note**: Currently doesn't support podcast episodes._
         /// </summary>
+        /// <param name="market">
+        /// Omit `market` to request `available_markets`. Include it to omit those<br/>
+        /// lists. Playability metadata can be returned in either case.<br/>
+        /// The value does not filter the tracks in your listening history.<br/>
+        /// Example: SE
+        /// </param>
         /// <param name="limit">
         /// The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.<br/>
         /// Default Value: 20<br/>
@@ -111,6 +127,7 @@ namespace Spotify
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Spotify.ApiException"></exception>
         public async global::System.Threading.Tasks.Task<global::Spotify.AutoSDKHttpResponse<global::Spotify.CursorPagingPlayHistoryObject>> GetRecentlyPlayedAsResponseAsync(
+            string? market = default,
             int? limit = default,
             int? after = default,
             int? before = default,
@@ -121,6 +138,7 @@ namespace Spotify
                 client: HttpClient);
             PrepareGetRecentlyPlayedArguments(
                 httpClient: HttpClient,
+                market: ref market,
                 limit: ref limit,
                 after: ref after,
                 before: ref before);
@@ -152,6 +170,7 @@ namespace Spotify
                                 path: "/me/player/recently-played",
                                 baseUri: HttpClient.BaseAddress);
                             __pathBuilder
+                                .AddOptionalParameter("market", market)
                                 .AddOptionalParameter("limit", limit?.ToString())
                                 .AddOptionalParameter("after", after?.ToString())
                                 .AddOptionalParameter("before", before?.ToString())
@@ -196,6 +215,7 @@ namespace Spotify
                 PrepareGetRecentlyPlayedRequest(
                     httpClient: HttpClient,
                     httpRequestMessage: __httpRequest,
+                    market: market,
                     limit: limit,
                     after: after,
                     before: before);
