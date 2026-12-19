@@ -54,7 +54,7 @@ namespace Spotify
         /// <summary>
         /// Get Playlist Items<br/>
         /// Get full details of the items of a playlist owned by a Spotify user.<br/>
-        /// **Note**: This endpoint is only accessible for playlists owned by the current user or playlists the user is a collaborator of. A `403 Forbidden` status code will be returned if the user is neither the owner nor a collaborator of the playlist.
+        /// Spotify-owned editorial playlists return `404 Not Found`.
         /// </summary>
         /// <param name="playlistId">
         /// The [Spotify ID](/documentation/web-api/concepts/spotify-uris-ids) of the playlist.<br/>
@@ -81,8 +81,8 @@ namespace Spotify
         /// Example: items(added_by.id,track(name,href,album(name,href)))
         /// </param>
         /// <param name="limit">
-        /// The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.<br/>
-        /// Default Value: 20<br/>
+        /// The maximum number of items to return. Default: 100. Minimum: 1. Maximum: 100.<br/>
+        /// Default Value: 100<br/>
         /// Example: 10
         /// </param>
         /// <param name="offset">
@@ -124,7 +124,7 @@ namespace Spotify
         /// <summary>
         /// Get Playlist Items<br/>
         /// Get full details of the items of a playlist owned by a Spotify user.<br/>
-        /// **Note**: This endpoint is only accessible for playlists owned by the current user or playlists the user is a collaborator of. A `403 Forbidden` status code will be returned if the user is neither the owner nor a collaborator of the playlist.
+        /// Spotify-owned editorial playlists return `404 Not Found`.
         /// </summary>
         /// <param name="playlistId">
         /// The [Spotify ID](/documentation/web-api/concepts/spotify-uris-ids) of the playlist.<br/>
@@ -151,8 +151,8 @@ namespace Spotify
         /// Example: items(added_by.id,track(name,href,album(name,href)))
         /// </param>
         /// <param name="limit">
-        /// The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.<br/>
-        /// Default Value: 20<br/>
+        /// The maximum number of items to return. Default: 100. Minimum: 1. Maximum: 100.<br/>
+        /// Default Value: 100<br/>
         /// Example: 10
         /// </param>
         /// <param name="offset">
@@ -446,6 +446,38 @@ namespace Spotify
                                 retryReason: global::System.String.Empty,
                                 cancellationToken: __effectiveCancellationToken)).ConfigureAwait(false);
                 }
+                            //
+                            if ((int)__response.StatusCode == 404)
+                            {
+                                string? __content_404 = null;
+                                global::System.Exception? __exception_404 = null;
+                                try
+                                {
+                                    if (__effectiveReadResponseAsString)
+                                    {
+                                        __content_404 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+                                    }
+                                    else
+                                    {
+                                        __content_404 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+                                    }
+                                }
+                                catch (global::System.Exception __ex)
+                                {
+                                    __exception_404 = __ex;
+                                }
+
+
+                                throw global::Spotify.ApiException.Create(
+                                    statusCode: __response.StatusCode,
+                                    message: __content_404 is { Length: > 0 } ? __content_404 : __response.ReasonPhrase ?? string.Empty,
+                                    innerException: __exception_404,
+                                    responseBody: __content_404,
+                                    responseHeaders: global::System.Linq.Enumerable.ToDictionary(
+                                        __response.Headers,
+                                        h => h.Key,
+                                        h => h.Value));
+                            }
                             // Bad or expired token. This can happen if the user revoked a token or the access token has expired. You should re-authenticate the user.
                             if ((int)__response.StatusCode == 401)
                             {
