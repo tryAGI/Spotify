@@ -31,12 +31,13 @@ namespace Spotify
 
         /// <summary>
         /// The markets in which the album is available: [ISO 3166-1 alpha-2 country codes](http://en.wikipedia.org/wiki/ISO_3166-1_alpha-2). _**NOTE**: an album is considered available in a market when at least 1 of its tracks is available in that market._<br/>
+        /// This field may be omitted when the request includes a `market` filter.<br/>
         /// Example: [CA, BR, IT]
         /// </summary>
         /// <example>[CA, BR, IT]</example>
         [global::System.Text.Json.Serialization.JsonPropertyName("available_markets")]
-        [global::System.Text.Json.Serialization.JsonRequired]
-        public required global::System.Collections.Generic.IList<string> AvailableMarkets { get; set; }
+        [global::System.Obsolete("This property marked as deprecated.")]
+        public global::System.Collections.Generic.IList<string>? AvailableMarkets { get; set; }
 
         /// <summary>
         /// Known external URLs for this album.
@@ -133,10 +134,6 @@ namespace Spotify
         /// The number of tracks in the album.<br/>
         /// Example: 9
         /// </param>
-        /// <param name="availableMarkets">
-        /// The markets in which the album is available: [ISO 3166-1 alpha-2 country codes](http://en.wikipedia.org/wiki/ISO_3166-1_alpha-2). _**NOTE**: an album is considered available in a market when at least 1 of its tracks is available in that market._<br/>
-        /// Example: [CA, BR, IT]
-        /// </param>
         /// <param name="externalUrls">
         /// Known external URLs for this album.
         /// </param>
@@ -177,7 +174,6 @@ namespace Spotify
         public AlbumBase(
             global::Spotify.AlbumBaseAlbumType albumType,
             int totalTracks,
-            global::System.Collections.Generic.IList<string> availableMarkets,
             global::Spotify.ExternalUrlObject externalUrls,
             string href,
             string id,
@@ -191,7 +187,6 @@ namespace Spotify
         {
             this.AlbumType = albumType;
             this.TotalTracks = totalTracks;
-            this.AvailableMarkets = availableMarkets ?? throw new global::System.ArgumentNullException(nameof(availableMarkets));
             this.ExternalUrls = externalUrls ?? throw new global::System.ArgumentNullException(nameof(externalUrls));
             this.Href = href ?? throw new global::System.ArgumentNullException(nameof(href));
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));

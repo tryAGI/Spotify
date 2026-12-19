@@ -64,7 +64,7 @@ namespace Spotify
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Spotify.ApiException"></exception>
-        public async global::System.Threading.Tasks.Task<global::Spotify.CurrentlyPlayingContextObject> GetTheUsersCurrentlyPlayingTrackAsync(
+        public async global::System.Threading.Tasks.Task<global::Spotify.CurrentlyPlayingItemObject> GetTheUsersCurrentlyPlayingTrackAsync(
             string? market = default,
             string? additionalTypes = default,
             global::Spotify.AutoSDKRequestOptions? requestOptions = default,
@@ -100,7 +100,7 @@ namespace Spotify
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Spotify.ApiException"></exception>
-        public async global::System.Threading.Tasks.Task<global::Spotify.AutoSDKHttpResponse<global::Spotify.CurrentlyPlayingContextObject>> GetTheUsersCurrentlyPlayingTrackAsResponseAsync(
+        public async global::System.Threading.Tasks.Task<global::Spotify.AutoSDKHttpResponse<global::Spotify.CurrentlyPlayingItemObject>> GetTheUsersCurrentlyPlayingTrackAsResponseAsync(
             string? market = default,
             string? additionalTypes = default,
             global::Spotify.AutoSDKRequestOptions? requestOptions = default,
@@ -496,9 +496,9 @@ namespace Spotify
                                 {
                                     __response.EnsureSuccessStatusCode();
 
-                                    var __value = global::Spotify.CurrentlyPlayingContextObject.FromJson(__content, JsonSerializerContext) ??
+                                    var __value = global::Spotify.CurrentlyPlayingItemObject.FromJson(__content, JsonSerializerContext) ??
                                         throw new global::System.InvalidOperationException($"Response deserialization failed for \"{__content}\" ");
-                                    return new global::Spotify.AutoSDKHttpResponse<global::Spotify.CurrentlyPlayingContextObject>(
+                                    return new global::Spotify.AutoSDKHttpResponse<global::Spotify.CurrentlyPlayingItemObject>(
                                         statusCode: __response.StatusCode,
                                         headers: global::Spotify.AutoSDKHttpResponse.CreateHeaders(__response),
                                         requestUri: __response.RequestMessage?.RequestUri,
@@ -528,9 +528,9 @@ namespace Spotify
                 #endif
                                     ).ConfigureAwait(false);
 
-                                    var __value = await global::Spotify.CurrentlyPlayingContextObject.FromJsonStreamAsync(__content, JsonSerializerContext).ConfigureAwait(false) ??
+                                    var __value = await global::Spotify.CurrentlyPlayingItemObject.FromJsonStreamAsync(__content, JsonSerializerContext).ConfigureAwait(false) ??
                                         throw new global::System.InvalidOperationException("Response deserialization failed.");
-                                    return new global::Spotify.AutoSDKHttpResponse<global::Spotify.CurrentlyPlayingContextObject>(
+                                    return new global::Spotify.AutoSDKHttpResponse<global::Spotify.CurrentlyPlayingItemObject>(
                                         statusCode: __response.StatusCode,
                                         headers: global::Spotify.AutoSDKHttpResponse.CreateHeaders(__response),
                                         requestUri: __response.RequestMessage?.RequestUri,
