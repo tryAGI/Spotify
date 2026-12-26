@@ -11,7 +11,7 @@ namespace Spotify
         /// <summary>
         ///
         /// </summary>
-        Episode,
+        Chapter,
     }
 
     /// <summary>
@@ -26,7 +26,7 @@ namespace Spotify
         {
             return value switch
             {
-                ChapterBaseType.Episode => "episode",
+                ChapterBaseType.Chapter => "chapter",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
             };
         }
@@ -37,7 +37,7 @@ namespace Spotify
         {
             return value switch
             {
-                "episode" => ChapterBaseType.Episode,
+                "chapter" => ChapterBaseType.Chapter,
                 _ => null,
             };
         }
