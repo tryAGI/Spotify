@@ -18,11 +18,12 @@ namespace Spotify
         public required global::System.Collections.Generic.IList<global::Spotify.AuthorObject> Authors { get; set; }
 
         /// <summary>
-        /// A list of the countries in which the audiobook can be played, identified by their [ISO 3166-1 alpha-2](http://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) code.
+        /// A list of the countries in which the audiobook can be played, identified by their [ISO 3166-1 alpha-2](http://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) code.<br/>
+        /// This field may be omitted when the request includes a `market` filter.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("available_markets")]
-        [global::System.Text.Json.Serialization.JsonRequired]
-        public required global::System.Collections.Generic.IList<string> AvailableMarkets { get; set; }
+        [global::System.Obsolete("This property marked as deprecated.")]
+        public global::System.Collections.Generic.IList<string>? AvailableMarkets { get; set; }
 
         /// <summary>
         /// The copyright statements of the audiobook.
@@ -156,9 +157,6 @@ namespace Spotify
         /// <param name="authors">
         /// The author(s) for the audiobook.
         /// </param>
-        /// <param name="availableMarkets">
-        /// A list of the countries in which the audiobook can be played, identified by their [ISO 3166-1 alpha-2](http://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) code.
-        /// </param>
         /// <param name="copyrights">
         /// The copyright statements of the audiobook.
         /// </param>
@@ -216,7 +214,6 @@ namespace Spotify
 #endif
         public AudiobookBase(
             global::System.Collections.Generic.IList<global::Spotify.AuthorObject> authors,
-            global::System.Collections.Generic.IList<string> availableMarkets,
             global::System.Collections.Generic.IList<global::Spotify.CopyrightObject> copyrights,
             string description,
             string htmlDescription,
@@ -236,7 +233,6 @@ namespace Spotify
             global::Spotify.AudiobookBaseType type)
         {
             this.Authors = authors ?? throw new global::System.ArgumentNullException(nameof(authors));
-            this.AvailableMarkets = availableMarkets ?? throw new global::System.ArgumentNullException(nameof(availableMarkets));
             this.Copyrights = copyrights ?? throw new global::System.ArgumentNullException(nameof(copyrights));
             this.Description = description ?? throw new global::System.ArgumentNullException(nameof(description));
             this.HtmlDescription = htmlDescription ?? throw new global::System.ArgumentNullException(nameof(htmlDescription));

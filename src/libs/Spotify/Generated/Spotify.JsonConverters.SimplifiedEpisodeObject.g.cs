@@ -76,7 +76,7 @@ namespace Spotify.JsonConverters
             var __writtenPropertyNames = new global::System.Collections.Generic.HashSet<string>(global::System.StringComparer.Ordinal);
             if (value.IsBase)
             {
-                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Spotify.EpisodeBase), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Spotify.EpisodeBase?> ??
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Spotify.EpisodeBase), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Spotify.EpisodeBase> ??
                                throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Spotify.EpisodeBase).Name}");
                 var __element0 = global::System.Text.Json.JsonSerializer.SerializeToElement(value.PickBase(), typeInfo);
                 if (__element0.ValueKind != global::System.Text.Json.JsonValueKind.Object)
