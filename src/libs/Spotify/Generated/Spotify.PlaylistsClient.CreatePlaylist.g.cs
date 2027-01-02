@@ -44,7 +44,7 @@ namespace Spotify
         /// <summary>
         /// Create Playlist<br/>
         /// Create a playlist for the current Spotify user. (The playlist will be empty until<br/>
-        /// you [add tracks](/documentation/web-api/reference/add-tracks-to-playlist).)<br/>
+        /// you [add tracks](/documentation/web-api/reference/add-items-to-playlist).)<br/>
         /// Each user is generally limited to a maximum of 11000 playlists.
         /// </summary>
         /// <param name="request"></param>
@@ -69,7 +69,7 @@ namespace Spotify
         /// <summary>
         /// Create Playlist<br/>
         /// Create a playlist for the current Spotify user. (The playlist will be empty until<br/>
-        /// you [add tracks](/documentation/web-api/reference/add-tracks-to-playlist).)<br/>
+        /// you [add tracks](/documentation/web-api/reference/add-items-to-playlist).)<br/>
         /// Each user is generally limited to a maximum of 11000 playlists.
         /// </summary>
         /// <param name="request"></param>
@@ -199,7 +199,7 @@ namespace Spotify
                     {
                         __response = await HttpClient.SendAsync(
                 request: __httpRequest,
-                completionOption: global::System.Net.Http.HttpCompletionOption.ResponseContentRead,
+                completionOption: global::Spotify.AutoSDKRequestOptionsSupport.GetCompletionOption(clientOptions: Options, requestOptions: requestOptions, fallbackValue: global::System.Net.Http.HttpCompletionOption.ResponseContentRead),
                 cancellationToken: __effectiveCancellationToken).ConfigureAwait(false);
                     }
                     catch (global::System.Net.Http.HttpRequestException __exception)
@@ -240,6 +240,26 @@ namespace Spotify
                             retryDelay: __retryDelay,
                             cancellationToken: __effectiveCancellationToken).ConfigureAwait(false);
                         continue;
+                    }
+
+                    if (__response != null &&
+                        (requestOptions?.OnResponseHeadersAsync is not null ||
+                         Options.OnResponseHeadersAsync is not null))
+                    {
+                        try
+                        {
+                            await global::Spotify.AutoSDKRequestOptionsSupport.OnResponseHeadersAsync(
+                                clientOptions: Options,
+                                requestOptions: requestOptions,
+                                response: __response,
+                                cancellationToken: __effectiveCancellationToken).ConfigureAwait(false);
+                        }
+                        catch
+                        {
+                            __response.Dispose();
+                            __response = null;
+                            throw;
+                        }
                     }
 
                     if (__response != null &&
@@ -551,7 +571,7 @@ namespace Spotify
         /// <summary>
         /// Create Playlist<br/>
         /// Create a playlist for the current Spotify user. (The playlist will be empty until<br/>
-        /// you [add tracks](/documentation/web-api/reference/add-tracks-to-playlist).)<br/>
+        /// you [add tracks](/documentation/web-api/reference/add-items-to-playlist).)<br/>
         /// Each user is generally limited to a maximum of 11000 playlists.
         /// </summary>
         /// <param name="name">

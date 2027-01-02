@@ -40,9 +40,12 @@ namespace Spotify
         /// </param>
         /// <param name="offset">
         /// The index of the first result to return. Use<br/>
-        /// with limit to get the next page of search results.<br/>
+        /// with limit to get the next page of search results. The sum of offset and limit cannot exceed 1000.<br/>
         /// Default Value: 0<br/>
         /// Example: 5
+        /// </param>
+        /// <param name="bestMatch">
+        /// Default Value: false
         /// </param>
         /// <param name="includeExternal">
         /// If `include_external=audio` is specified it signals that the client can play externally hosted audio content, and marks<br/>
@@ -57,6 +60,7 @@ namespace Spotify
             string? market = default,
             int? limit = default,
             int? offset = default,
+            bool? bestMatch = default,
             global::Spotify.SearchIncludeExternal? includeExternal = default,
             global::Spotify.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
@@ -96,9 +100,12 @@ namespace Spotify
         /// </param>
         /// <param name="offset">
         /// The index of the first result to return. Use<br/>
-        /// with limit to get the next page of search results.<br/>
+        /// with limit to get the next page of search results. The sum of offset and limit cannot exceed 1000.<br/>
         /// Default Value: 0<br/>
         /// Example: 5
+        /// </param>
+        /// <param name="bestMatch">
+        /// Default Value: false
         /// </param>
         /// <param name="includeExternal">
         /// If `include_external=audio` is specified it signals that the client can play externally hosted audio content, and marks<br/>
@@ -113,6 +120,7 @@ namespace Spotify
             string? market = default,
             int? limit = default,
             int? offset = default,
+            bool? bestMatch = default,
             global::Spotify.SearchIncludeExternal? includeExternal = default,
             global::Spotify.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);

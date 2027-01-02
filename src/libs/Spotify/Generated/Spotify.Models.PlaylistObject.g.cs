@@ -9,6 +9,18 @@ namespace Spotify
     public sealed partial class PlaylistObject
     {
         /// <summary>
+        ///
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("followers")]
+        public global::Spotify.FollowersObject? Followers { get; set; }
+
+        /// <summary>
+        /// The playlist's primary color, if set.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("primary_color")]
+        public string? PrimaryColor { get; set; }
+
+        /// <summary>
         /// `true` if the owner allows other users to modify the playlist.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("collaborative")]
@@ -70,7 +82,7 @@ namespace Spotify
         public string? SnapshotId { get; set; }
 
         /// <summary>
-        /// The items of the playlist. _**Note**: This field is only available for playlists owned by the current user or playlists the user is a collaborator of._
+        /// The items of the playlist, when accessible. Omitted for Spotify-owned editorial playlists.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("items")]
         [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Spotify.JsonConverters.PagingPlaylistTrackObjectJsonConverter))]
@@ -104,6 +116,10 @@ namespace Spotify
         /// <summary>
         /// Initializes a new instance of the <see cref="PlaylistObject" /> class.
         /// </summary>
+        /// <param name="followers"></param>
+        /// <param name="primaryColor">
+        /// The playlist's primary color, if set.
+        /// </param>
         /// <param name="collaborative">
         /// `true` if the owner allows other users to modify the playlist.
         /// </param>
@@ -135,7 +151,7 @@ namespace Spotify
         /// The version identifier for the current playlist. Can be supplied in other requests to target a specific playlist version
         /// </param>
         /// <param name="items">
-        /// The items of the playlist. _**Note**: This field is only available for playlists owned by the current user or playlists the user is a collaborator of._
+        /// The items of the playlist, when accessible. Omitted for Spotify-owned editorial playlists.
         /// </param>
         /// <param name="type">
         /// The object type: "playlist"
@@ -147,6 +163,8 @@ namespace Spotify
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public PlaylistObject(
+            global::Spotify.FollowersObject? followers,
+            string? primaryColor,
             bool? collaborative,
             string? description,
             global::Spotify.ExternalUrlObject? externalUrls,
@@ -161,6 +179,8 @@ namespace Spotify
             string? type,
             string? uri)
         {
+            this.Followers = followers;
+            this.PrimaryColor = primaryColor;
             this.Collaborative = collaborative;
             this.Description = description;
             this.ExternalUrls = externalUrls;

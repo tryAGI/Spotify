@@ -25,7 +25,7 @@ namespace Spotify
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Spotify.ApiException"></exception>
-        global::System.Threading.Tasks.Task<global::Spotify.CurrentlyPlayingContextObject> GetTheUsersCurrentlyPlayingTrackAsync(
+        global::System.Threading.Tasks.Task<global::Spotify.CurrentlyPlayingItemObject> GetTheUsersCurrentlyPlayingTrackAsync(
             string? market = default,
             string? additionalTypes = default,
             global::Spotify.AutoSDKRequestOptions? requestOptions = default,
@@ -51,7 +51,7 @@ namespace Spotify
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Spotify.ApiException"></exception>
-        global::System.Threading.Tasks.Task<global::Spotify.AutoSDKHttpResponse<global::Spotify.CurrentlyPlayingContextObject>> GetTheUsersCurrentlyPlayingTrackAsResponseAsync(
+        global::System.Threading.Tasks.Task<global::Spotify.AutoSDKHttpResponse<global::Spotify.CurrentlyPlayingItemObject>> GetTheUsersCurrentlyPlayingTrackAsResponseAsync(
             string? market = default,
             string? additionalTypes = default,
             global::Spotify.AutoSDKRequestOptions? requestOptions = default,

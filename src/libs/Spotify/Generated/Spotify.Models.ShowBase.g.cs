@@ -11,11 +11,12 @@ namespace Spotify
     public sealed partial class ShowBase
     {
         /// <summary>
-        /// A list of the countries in which the show can be played, identified by their [ISO 3166-1 alpha-2](http://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) code.
+        /// A list of the countries in which the show can be played, identified by their [ISO 3166-1 alpha-2](http://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) code.<br/>
+        /// This field may be omitted when the request includes a `market` filter.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("available_markets")]
-        [global::System.Text.Json.Serialization.JsonRequired]
-        public required global::System.Collections.Generic.IList<string> AvailableMarkets { get; set; }
+        [global::System.Obsolete("This property marked as deprecated.")]
+        public global::System.Collections.Generic.IList<string>? AvailableMarkets { get; set; }
 
         /// <summary>
         /// The copyright statements of the show.
@@ -138,9 +139,6 @@ namespace Spotify
         /// <summary>
         /// Initializes a new instance of the <see cref="ShowBase" /> class.
         /// </summary>
-        /// <param name="availableMarkets">
-        /// A list of the countries in which the show can be played, identified by their [ISO 3166-1 alpha-2](http://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) code.
-        /// </param>
         /// <param name="copyrights">
         /// The copyright statements of the show.
         /// </param>
@@ -193,7 +191,6 @@ namespace Spotify
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public ShowBase(
-            global::System.Collections.Generic.IList<string> availableMarkets,
             global::System.Collections.Generic.IList<global::Spotify.CopyrightObject> copyrights,
             string description,
             string htmlDescription,
@@ -211,7 +208,6 @@ namespace Spotify
             int totalEpisodes,
             global::Spotify.ShowBaseType type)
         {
-            this.AvailableMarkets = availableMarkets ?? throw new global::System.ArgumentNullException(nameof(availableMarkets));
             this.Copyrights = copyrights ?? throw new global::System.ArgumentNullException(nameof(copyrights));
             this.Description = description ?? throw new global::System.ArgumentNullException(nameof(description));
             this.HtmlDescription = htmlDescription ?? throw new global::System.ArgumentNullException(nameof(htmlDescription));

@@ -12,8 +12,7 @@ namespace Spotify
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Spotify.JsonConverters.QueueObjectQueueItemDiscriminatorTypeJsonConverter))]
-        public global::Spotify.QueueObjectQueueItemDiscriminatorType? Type { get; set; }
+        public string? Type { get; set; }
 
         /// <summary>
         /// Raw JSON properties that are not explicitly defined in the schema
@@ -29,7 +28,7 @@ namespace Spotify
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public QueueObjectQueueItemDiscriminator(
-            global::Spotify.QueueObjectQueueItemDiscriminatorType? type)
+            string? type)
         {
             this.Type = type;
         }

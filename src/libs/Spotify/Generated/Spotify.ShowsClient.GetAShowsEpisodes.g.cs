@@ -49,7 +49,7 @@ namespace Spotify
 
         /// <summary>
         /// Get Show Episodes<br/>
-        /// Get Spotify catalog information about an show’s episodes. Optional parameters can be used to limit the number of episodes returned.
+        /// Get episodes for a podcast or chapters for an audiobook.
         /// </summary>
         /// <param name="id">
         /// The [Spotify ID](/documentation/web-api/concepts/spotify-uris-ids)<br/>
@@ -78,7 +78,7 @@ namespace Spotify
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Spotify.ApiException"></exception>
-        public async global::System.Threading.Tasks.Task<global::Spotify.PagingSimplifiedEpisodeObject> GetAShowsEpisodesAsync(
+        public async global::System.Threading.Tasks.Task<global::Spotify.PagingShowEpisodes> GetAShowsEpisodesAsync(
             string id,
             string? market = default,
             int? limit = default,
@@ -99,7 +99,7 @@ namespace Spotify
         }
         /// <summary>
         /// Get Show Episodes<br/>
-        /// Get Spotify catalog information about an show’s episodes. Optional parameters can be used to limit the number of episodes returned.
+        /// Get episodes for a podcast or chapters for an audiobook.
         /// </summary>
         /// <param name="id">
         /// The [Spotify ID](/documentation/web-api/concepts/spotify-uris-ids)<br/>
@@ -128,7 +128,7 @@ namespace Spotify
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Spotify.ApiException"></exception>
-        public async global::System.Threading.Tasks.Task<global::Spotify.AutoSDKHttpResponse<global::Spotify.PagingSimplifiedEpisodeObject>> GetAShowsEpisodesAsResponseAsync(
+        public async global::System.Threading.Tasks.Task<global::Spotify.AutoSDKHttpResponse<global::Spotify.PagingShowEpisodes>> GetAShowsEpisodesAsResponseAsync(
             string id,
             string? market = default,
             int? limit = default,
@@ -256,7 +256,7 @@ namespace Spotify
                     {
                         __response = await HttpClient.SendAsync(
                 request: __httpRequest,
-                completionOption: global::System.Net.Http.HttpCompletionOption.ResponseContentRead,
+                completionOption: global::Spotify.AutoSDKRequestOptionsSupport.GetCompletionOption(clientOptions: Options, requestOptions: requestOptions, fallbackValue: global::System.Net.Http.HttpCompletionOption.ResponseContentRead),
                 cancellationToken: __effectiveCancellationToken).ConfigureAwait(false);
                     }
                     catch (global::System.Net.Http.HttpRequestException __exception)
@@ -297,6 +297,26 @@ namespace Spotify
                             retryDelay: __retryDelay,
                             cancellationToken: __effectiveCancellationToken).ConfigureAwait(false);
                         continue;
+                    }
+
+                    if (__response != null &&
+                        (requestOptions?.OnResponseHeadersAsync is not null ||
+                         Options.OnResponseHeadersAsync is not null))
+                    {
+                        try
+                        {
+                            await global::Spotify.AutoSDKRequestOptionsSupport.OnResponseHeadersAsync(
+                                clientOptions: Options,
+                                requestOptions: requestOptions,
+                                response: __response,
+                                cancellationToken: __effectiveCancellationToken).ConfigureAwait(false);
+                        }
+                        catch
+                        {
+                            __response.Dispose();
+                            __response = null;
+                            throw;
+                        }
                     }
 
                     if (__response != null &&
@@ -531,9 +551,9 @@ namespace Spotify
                                 {
                                     __response.EnsureSuccessStatusCode();
 
-                                    var __value = global::Spotify.PagingSimplifiedEpisodeObject.FromJson(__content, JsonSerializerContext) ??
+                                    var __value = global::Spotify.PagingShowEpisodes.FromJson(__content, JsonSerializerContext) ??
                                         throw new global::System.InvalidOperationException($"Response deserialization failed for \"{__content}\" ");
-                                    return new global::Spotify.AutoSDKHttpResponse<global::Spotify.PagingSimplifiedEpisodeObject>(
+                                    return new global::Spotify.AutoSDKHttpResponse<global::Spotify.PagingShowEpisodes>(
                                         statusCode: __response.StatusCode,
                                         headers: global::Spotify.AutoSDKHttpResponse.CreateHeaders(__response),
                                         requestUri: __response.RequestMessage?.RequestUri,
@@ -563,9 +583,9 @@ namespace Spotify
                 #endif
                                     ).ConfigureAwait(false);
 
-                                    var __value = await global::Spotify.PagingSimplifiedEpisodeObject.FromJsonStreamAsync(__content, JsonSerializerContext).ConfigureAwait(false) ??
+                                    var __value = await global::Spotify.PagingShowEpisodes.FromJsonStreamAsync(__content, JsonSerializerContext).ConfigureAwait(false) ??
                                         throw new global::System.InvalidOperationException("Response deserialization failed.");
-                                    return new global::Spotify.AutoSDKHttpResponse<global::Spotify.PagingSimplifiedEpisodeObject>(
+                                    return new global::Spotify.AutoSDKHttpResponse<global::Spotify.PagingShowEpisodes>(
                                         statusCode: __response.StatusCode,
                                         headers: global::Spotify.AutoSDKHttpResponse.CreateHeaders(__response),
                                         requestUri: __response.RequestMessage?.RequestUri,

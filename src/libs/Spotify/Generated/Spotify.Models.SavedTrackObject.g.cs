@@ -20,6 +20,7 @@ namespace Spotify
         /// Information about the track.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("track")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Spotify.JsonConverters.TrackObjectJsonConverter))]
         public global::Spotify.TrackObject? Track { get; set; }
 
         /// <summary>
