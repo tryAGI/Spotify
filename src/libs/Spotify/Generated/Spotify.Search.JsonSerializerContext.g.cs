@@ -11,12 +11,8 @@ namespace Spotify
         GenerationMode = global::System.Text.Json.Serialization.JsonSourceGenerationMode.Metadata
     )]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.Dictionary<string, string>))]
-    #pragma warning disable CS0618 // This registration names a deprecated API model.
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.Dictionary<string, object>))]
-    #pragma warning restore CS0618
-    #pragma warning disable CS0618 // This registration names a deprecated API model.
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<object>), TypeInfoPropertyName = "SystemCollectionsGeneric_ObjectList")]
-    #pragma warning restore CS0618
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(string[]))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Text.Json.JsonElement?))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.ExternalUrlObject))]
@@ -26,22 +22,20 @@ namespace Spotify
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.AlbumRestrictionObjectReason), TypeInfoPropertyName = "AlbumRestrictionObjectReason2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.EpisodeRestrictionObject))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.ArtistObject))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.FollowersObject))]
-    #pragma warning disable CS0618 // This registration names a deprecated API model.
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<string>))]
-    #pragma warning restore CS0618
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Spotify.ImageObject>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.ImageObject))]
-    #pragma warning disable CS0618 // This registration names a deprecated API model.
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(int))]
-    #pragma warning restore CS0618
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.ArtistObjectType), TypeInfoPropertyName = "ArtistObjectType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.SimplifiedArtistObject))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.SimplifiedArtistObjectType), TypeInfoPropertyName = "SimplifiedArtistObjectType2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.TrackObject))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.PlaylistUserObject))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.TrackObject), TypeInfoPropertyName = "TrackObject2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(object))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(bool))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<string>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(int))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.ExternalIdObject))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.PlaylistUserObject))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.ErrorObject))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.SimplifiedTrackObject))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Spotify.SimplifiedArtistObject>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Spotify.ArtistObject>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.PagingObject))]
@@ -53,6 +47,9 @@ namespace Spotify
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.PagingSimplifiedAlbumObjectVariant2))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Spotify.SimplifiedAlbumObject>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.SimplifiedAlbumObject), TypeInfoPropertyName = "SimplifiedAlbumObject2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.PagingSimplifiedTrackObject), TypeInfoPropertyName = "PagingSimplifiedTrackObject2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.PagingSimplifiedTrackObjectVariant2))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Spotify.SimplifiedTrackObject>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.PagingTrackObject), TypeInfoPropertyName = "PagingTrackObject2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.PagingTrackObjectVariant2))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Spotify.TrackObject>))]
@@ -70,21 +67,20 @@ namespace Spotify
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.SimplifiedAudiobookObject), TypeInfoPropertyName = "SimplifiedAudiobookObject2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.PagingArtistObject), TypeInfoPropertyName = "PagingArtistObject2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.PagingArtistObjectVariant2))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.AlbumObject), TypeInfoPropertyName = "AlbumObject2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.PlaylistOwnerObject), TypeInfoPropertyName = "PlaylistOwnerObject2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.PlaylistTracksRefObject))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.PlaylistUserObjectType), TypeInfoPropertyName = "PlaylistUserObjectType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.PlaylistOwnerObjectVariant2))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.ExternalIdObject))]
-    #pragma warning disable CS0618 // This registration names a deprecated API model.
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(object))]
-    #pragma warning restore CS0618
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.TrackObjectType), TypeInfoPropertyName = "TrackObjectType2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.EpisodeBase))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.EpisodeBaseReleaseDatePrecision), TypeInfoPropertyName = "EpisodeBaseReleaseDatePrecision2")]
-    #pragma warning disable CS0618 // This registration names a deprecated API model.
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.TrackBase))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.TrackBaseType), TypeInfoPropertyName = "TrackBaseType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.TrackObjectVariant1))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.EpisodeBase), TypeInfoPropertyName = "EpisodeBase2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.EpisodeFields))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.EpisodeBaseVariant2))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.EpisodeBaseVariant2Type), TypeInfoPropertyName = "EpisodeBaseVariant2Type2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.EpisodeFieldsReleaseDatePrecision), TypeInfoPropertyName = "EpisodeFieldsReleaseDatePrecision2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.ResumePointObject))]
-    #pragma warning restore CS0618
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.EpisodeBaseType), TypeInfoPropertyName = "EpisodeBaseType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.ShowBase))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Spotify.CopyrightObject>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.CopyrightObject))]
@@ -100,23 +96,50 @@ namespace Spotify
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.AlbumBaseReleaseDatePrecision), TypeInfoPropertyName = "AlbumBaseReleaseDatePrecision2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.AlbumBaseType), TypeInfoPropertyName = "AlbumBaseType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.SimplifiedAlbumObjectVariant2))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.AlbumObjectVariant2))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Spotify.SearchTypeItem>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.SearchTypeItem), TypeInfoPropertyName = "SearchTypeItem2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.SearchIncludeExternal), TypeInfoPropertyName = "SearchIncludeExternal2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.SearchResponse))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.SearchResponseBestMatch))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Spotify.ItemsItem>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.ItemsItem), TypeInfoPropertyName = "ItemsItem2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.AllOf<global::Spotify.TrackObject?, global::Spotify.SearchResponseBestMatchItem>), TypeInfoPropertyName = "AllOfTrackObjectSearchResponseBestMatchItem2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.SearchResponseBestMatchItem))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.SearchResponseBestMatchItemType), TypeInfoPropertyName = "SearchResponseBestMatchItemType2_3")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.AllOf<global::Spotify.ArtistObject, global::Spotify.SearchResponseBestMatchItem2>), TypeInfoPropertyName = "AllOfArtistObjectSearchResponseBestMatchItem22")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.SearchResponseBestMatchItem2))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.SearchResponseBestMatchItemType2), TypeInfoPropertyName = "SearchResponseBestMatchItemType22")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.AllOf<global::Spotify.AlbumObject?, global::Spotify.SearchResponseBestMatchItem3>), TypeInfoPropertyName = "AllOfAlbumObjectSearchResponseBestMatchItem32")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.SearchResponseBestMatchItem3))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.SearchResponseBestMatchItemType3), TypeInfoPropertyName = "SearchResponseBestMatchItemType32")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.AllOf<global::Spotify.SimplifiedPlaylistObject, global::Spotify.SearchResponseBestMatchItem4>), TypeInfoPropertyName = "AllOfSimplifiedPlaylistObjectSearchResponseBestMatchItem42")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.SearchResponseBestMatchItem4))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.SearchResponseBestMatchItemType4), TypeInfoPropertyName = "SearchResponseBestMatchItemType42")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.AllOf<global::Spotify.SimplifiedShowObject?, global::Spotify.SearchResponseBestMatchItem5>), TypeInfoPropertyName = "AllOfSimplifiedShowObjectSearchResponseBestMatchItem52")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.SearchResponseBestMatchItem5))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.SearchResponseBestMatchItemType5), TypeInfoPropertyName = "SearchResponseBestMatchItemType52")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.AllOf<global::Spotify.SimplifiedEpisodeObject?, global::Spotify.SearchResponseBestMatchItem6>), TypeInfoPropertyName = "AllOfSimplifiedEpisodeObjectSearchResponseBestMatchItem62")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.SearchResponseBestMatchItem6))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.SearchResponseBestMatchItemType6), TypeInfoPropertyName = "SearchResponseBestMatchItemType62")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.AllOf<global::Spotify.SimplifiedAudiobookObject?, global::Spotify.SearchResponseBestMatchItem7>), TypeInfoPropertyName = "AllOfSimplifiedAudiobookObjectSearchResponseBestMatchItem72")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.SearchResponseBestMatchItem7))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.SearchResponseBestMatchItemType7), TypeInfoPropertyName = "SearchResponseBestMatchItemType72")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.SearchResponseBestMatchItemDiscriminator))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.SearchResponse2))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.SearchResponse3))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.SearchResponse4))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.SearchResponse5))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.AlbumRestrictionObjectReason?), TypeInfoPropertyName = "NullableAlbumRestrictionObjectReason2")]
-    #pragma warning disable CS0618 // This registration names a deprecated API model.
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(int?))]
-    #pragma warning restore CS0618
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.ArtistObjectType?), TypeInfoPropertyName = "NullableArtistObjectType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.SimplifiedArtistObjectType?), TypeInfoPropertyName = "NullableSimplifiedArtistObjectType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.TrackObject?), TypeInfoPropertyName = "NullableTrackObject2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(bool?))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(int?))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.PagingPlaylistObject?), TypeInfoPropertyName = "NullablePagingPlaylistObject2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.PagingSimplifiedAlbumObject?), TypeInfoPropertyName = "NullablePagingSimplifiedAlbumObject2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.SimplifiedAlbumObject?), TypeInfoPropertyName = "NullableSimplifiedAlbumObject2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.PagingSimplifiedTrackObject?), TypeInfoPropertyName = "NullablePagingSimplifiedTrackObject2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.PagingTrackObject?), TypeInfoPropertyName = "NullablePagingTrackObject2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.PagingSimplifiedShowObject?), TypeInfoPropertyName = "NullablePagingSimplifiedShowObject2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.SimplifiedShowObject?), TypeInfoPropertyName = "NullableSimplifiedShowObject2")]
@@ -125,11 +148,13 @@ namespace Spotify
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.PagingSimplifiedAudiobookObject?), TypeInfoPropertyName = "NullablePagingSimplifiedAudiobookObject2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.SimplifiedAudiobookObject?), TypeInfoPropertyName = "NullableSimplifiedAudiobookObject2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.PagingArtistObject?), TypeInfoPropertyName = "NullablePagingArtistObject2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.AlbumObject?), TypeInfoPropertyName = "NullableAlbumObject2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.PlaylistOwnerObject?), TypeInfoPropertyName = "NullablePlaylistOwnerObject2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.PlaylistUserObjectType?), TypeInfoPropertyName = "NullablePlaylistUserObjectType2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.TrackObjectType?), TypeInfoPropertyName = "NullableTrackObjectType2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.EpisodeBaseReleaseDatePrecision?), TypeInfoPropertyName = "NullableEpisodeBaseReleaseDatePrecision2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.EpisodeBaseType?), TypeInfoPropertyName = "NullableEpisodeBaseType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.TrackBaseType?), TypeInfoPropertyName = "NullableTrackBaseType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.EpisodeBase?), TypeInfoPropertyName = "NullableEpisodeBase2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.EpisodeBaseVariant2Type?), TypeInfoPropertyName = "NullableEpisodeBaseVariant2Type2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.EpisodeFieldsReleaseDatePrecision?), TypeInfoPropertyName = "NullableEpisodeFieldsReleaseDatePrecision2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.ShowBaseType?), TypeInfoPropertyName = "NullableShowBaseType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.AudiobookBaseType?), TypeInfoPropertyName = "NullableAudiobookBaseType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.AlbumBaseAlbumType?), TypeInfoPropertyName = "NullableAlbumBaseAlbumType2")]
@@ -137,12 +162,28 @@ namespace Spotify
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.AlbumBaseType?), TypeInfoPropertyName = "NullableAlbumBaseType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.SearchTypeItem?), TypeInfoPropertyName = "NullableSearchTypeItem2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.SearchIncludeExternal?), TypeInfoPropertyName = "NullableSearchIncludeExternal2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<string>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.ItemsItem?), TypeInfoPropertyName = "NullableItemsItem2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.AllOf<global::Spotify.TrackObject?, global::Spotify.SearchResponseBestMatchItem>?), TypeInfoPropertyName = "NullableAllOfTrackObjectSearchResponseBestMatchItem2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.SearchResponseBestMatchItemType?), TypeInfoPropertyName = "NullableSearchResponseBestMatchItemType2_3")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.AllOf<global::Spotify.ArtistObject, global::Spotify.SearchResponseBestMatchItem2>?), TypeInfoPropertyName = "NullableAllOfArtistObjectSearchResponseBestMatchItem22")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.SearchResponseBestMatchItemType2?), TypeInfoPropertyName = "NullableSearchResponseBestMatchItemType22")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.AllOf<global::Spotify.AlbumObject?, global::Spotify.SearchResponseBestMatchItem3>?), TypeInfoPropertyName = "NullableAllOfAlbumObjectSearchResponseBestMatchItem32")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.SearchResponseBestMatchItemType3?), TypeInfoPropertyName = "NullableSearchResponseBestMatchItemType32")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.AllOf<global::Spotify.SimplifiedPlaylistObject, global::Spotify.SearchResponseBestMatchItem4>?), TypeInfoPropertyName = "NullableAllOfSimplifiedPlaylistObjectSearchResponseBestMatchItem42")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.SearchResponseBestMatchItemType4?), TypeInfoPropertyName = "NullableSearchResponseBestMatchItemType42")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.AllOf<global::Spotify.SimplifiedShowObject?, global::Spotify.SearchResponseBestMatchItem5>?), TypeInfoPropertyName = "NullableAllOfSimplifiedShowObjectSearchResponseBestMatchItem52")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.SearchResponseBestMatchItemType5?), TypeInfoPropertyName = "NullableSearchResponseBestMatchItemType52")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.AllOf<global::Spotify.SimplifiedEpisodeObject?, global::Spotify.SearchResponseBestMatchItem6>?), TypeInfoPropertyName = "NullableAllOfSimplifiedEpisodeObjectSearchResponseBestMatchItem62")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.SearchResponseBestMatchItemType6?), TypeInfoPropertyName = "NullableSearchResponseBestMatchItemType62")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.AllOf<global::Spotify.SimplifiedAudiobookObject?, global::Spotify.SearchResponseBestMatchItem7>?), TypeInfoPropertyName = "NullableAllOfSimplifiedAudiobookObjectSearchResponseBestMatchItem72")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Spotify.SearchResponseBestMatchItemType7?), TypeInfoPropertyName = "NullableSearchResponseBestMatchItemType72")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Spotify.ImageObject>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<string>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Spotify.SimplifiedArtistObject>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Spotify.ArtistObject>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Spotify.SimplifiedPlaylistObject>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Spotify.SimplifiedAlbumObject>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Spotify.SimplifiedTrackObject>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Spotify.TrackObject>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Spotify.SimplifiedShowObject>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Spotify.SimplifiedEpisodeObject>))]
@@ -151,6 +192,7 @@ namespace Spotify
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Spotify.AuthorObject>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Spotify.NarratorObject>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Spotify.SearchTypeItem>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Spotify.ItemsItem>))]
     internal sealed partial class SearchSourceGenerationContextChunk0 : global::System.Text.Json.Serialization.JsonSerializerContext
     {
     }
@@ -200,16 +242,28 @@ namespace Spotify
         {
             options.Converters.Add(new global::Spotify.JsonConverters.PagingPlaylistObjectJsonConverter());
             options.Converters.Add(new global::Spotify.JsonConverters.PagingSimplifiedAlbumObjectJsonConverter());
+            options.Converters.Add(new global::Spotify.JsonConverters.PagingSimplifiedTrackObjectJsonConverter());
             options.Converters.Add(new global::Spotify.JsonConverters.PagingTrackObjectJsonConverter());
             options.Converters.Add(new global::Spotify.JsonConverters.PagingSimplifiedShowObjectJsonConverter());
             options.Converters.Add(new global::Spotify.JsonConverters.PagingSimplifiedEpisodeObjectJsonConverter());
             options.Converters.Add(new global::Spotify.JsonConverters.PagingSimplifiedAudiobookObjectJsonConverter());
             options.Converters.Add(new global::Spotify.JsonConverters.PagingArtistObjectJsonConverter());
             options.Converters.Add(new global::Spotify.JsonConverters.PlaylistOwnerObjectJsonConverter());
+            options.Converters.Add(new global::Spotify.JsonConverters.TrackObjectJsonConverter());
             options.Converters.Add(new global::Spotify.JsonConverters.SimplifiedEpisodeObjectJsonConverter());
+            options.Converters.Add(new global::Spotify.JsonConverters.EpisodeBaseJsonConverter());
             options.Converters.Add(new global::Spotify.JsonConverters.SimplifiedShowObjectJsonConverter());
             options.Converters.Add(new global::Spotify.JsonConverters.SimplifiedAudiobookObjectJsonConverter());
             options.Converters.Add(new global::Spotify.JsonConverters.SimplifiedAlbumObjectJsonConverter());
+            options.Converters.Add(new global::Spotify.JsonConverters.AlbumObjectJsonConverter());
+            options.Converters.Add(new global::Spotify.JsonConverters.ItemsItemJsonConverter());
+            options.Converters.Add(new global::Spotify.JsonConverters.AllOfJsonConverter<global::Spotify.TrackObject?, global::Spotify.SearchResponseBestMatchItem>());
+            options.Converters.Add(new global::Spotify.JsonConverters.AllOfJsonConverter<global::Spotify.ArtistObject, global::Spotify.SearchResponseBestMatchItem2>());
+            options.Converters.Add(new global::Spotify.JsonConverters.AllOfJsonConverter<global::Spotify.AlbumObject?, global::Spotify.SearchResponseBestMatchItem3>());
+            options.Converters.Add(new global::Spotify.JsonConverters.AllOfJsonConverter<global::Spotify.SimplifiedPlaylistObject, global::Spotify.SearchResponseBestMatchItem4>());
+            options.Converters.Add(new global::Spotify.JsonConverters.AllOfJsonConverter<global::Spotify.SimplifiedShowObject?, global::Spotify.SearchResponseBestMatchItem5>());
+            options.Converters.Add(new global::Spotify.JsonConverters.AllOfJsonConverter<global::Spotify.SimplifiedEpisodeObject?, global::Spotify.SearchResponseBestMatchItem6>());
+            options.Converters.Add(new global::Spotify.JsonConverters.AllOfJsonConverter<global::Spotify.SimplifiedAudiobookObject?, global::Spotify.SearchResponseBestMatchItem7>());
             options.Converters.Add(new global::Spotify.JsonConverters.UnixTimestampJsonConverter());
             options.Converters.Add(new LazyEnumJsonConverterFactory());
         }
@@ -248,17 +302,17 @@ namespace Spotify
 
                     || typeToConvert == typeof(global::Spotify.PlaylistUserObjectType?)
 
-                    || typeToConvert == typeof(global::Spotify.TrackObjectType)
+                    || typeToConvert == typeof(global::Spotify.TrackBaseType)
 
-                    || typeToConvert == typeof(global::Spotify.TrackObjectType?)
+                    || typeToConvert == typeof(global::Spotify.TrackBaseType?)
 
-                    || typeToConvert == typeof(global::Spotify.EpisodeBaseReleaseDatePrecision)
+                    || typeToConvert == typeof(global::Spotify.EpisodeBaseVariant2Type)
 
-                    || typeToConvert == typeof(global::Spotify.EpisodeBaseReleaseDatePrecision?)
+                    || typeToConvert == typeof(global::Spotify.EpisodeBaseVariant2Type?)
 
-                    || typeToConvert == typeof(global::Spotify.EpisodeBaseType)
+                    || typeToConvert == typeof(global::Spotify.EpisodeFieldsReleaseDatePrecision)
 
-                    || typeToConvert == typeof(global::Spotify.EpisodeBaseType?)
+                    || typeToConvert == typeof(global::Spotify.EpisodeFieldsReleaseDatePrecision?)
 
                     || typeToConvert == typeof(global::Spotify.ShowBaseType)
 
@@ -286,7 +340,35 @@ namespace Spotify
 
                     || typeToConvert == typeof(global::Spotify.SearchIncludeExternal)
 
-                    || typeToConvert == typeof(global::Spotify.SearchIncludeExternal?);
+                    || typeToConvert == typeof(global::Spotify.SearchIncludeExternal?)
+
+                    || typeToConvert == typeof(global::Spotify.SearchResponseBestMatchItemType)
+
+                    || typeToConvert == typeof(global::Spotify.SearchResponseBestMatchItemType?)
+
+                    || typeToConvert == typeof(global::Spotify.SearchResponseBestMatchItemType2)
+
+                    || typeToConvert == typeof(global::Spotify.SearchResponseBestMatchItemType2?)
+
+                    || typeToConvert == typeof(global::Spotify.SearchResponseBestMatchItemType3)
+
+                    || typeToConvert == typeof(global::Spotify.SearchResponseBestMatchItemType3?)
+
+                    || typeToConvert == typeof(global::Spotify.SearchResponseBestMatchItemType4)
+
+                    || typeToConvert == typeof(global::Spotify.SearchResponseBestMatchItemType4?)
+
+                    || typeToConvert == typeof(global::Spotify.SearchResponseBestMatchItemType5)
+
+                    || typeToConvert == typeof(global::Spotify.SearchResponseBestMatchItemType5?)
+
+                    || typeToConvert == typeof(global::Spotify.SearchResponseBestMatchItemType6)
+
+                    || typeToConvert == typeof(global::Spotify.SearchResponseBestMatchItemType6?)
+
+                    || typeToConvert == typeof(global::Spotify.SearchResponseBestMatchItemType7)
+
+                    || typeToConvert == typeof(global::Spotify.SearchResponseBestMatchItemType7?);
             }
 
             public override global::System.Text.Json.Serialization.JsonConverter CreateConverter(
@@ -333,34 +415,34 @@ namespace Spotify
                     return new global::Spotify.JsonConverters.PlaylistUserObjectTypeNullableJsonConverter();
                 }
 
-                if (typeToConvert == typeof(global::Spotify.TrackObjectType))
+                if (typeToConvert == typeof(global::Spotify.TrackBaseType))
                 {
-                    return new global::Spotify.JsonConverters.TrackObjectTypeJsonConverter();
+                    return new global::Spotify.JsonConverters.TrackBaseTypeJsonConverter();
                 }
 
-                if (typeToConvert == typeof(global::Spotify.TrackObjectType?))
+                if (typeToConvert == typeof(global::Spotify.TrackBaseType?))
                 {
-                    return new global::Spotify.JsonConverters.TrackObjectTypeNullableJsonConverter();
+                    return new global::Spotify.JsonConverters.TrackBaseTypeNullableJsonConverter();
                 }
 
-                if (typeToConvert == typeof(global::Spotify.EpisodeBaseReleaseDatePrecision))
+                if (typeToConvert == typeof(global::Spotify.EpisodeBaseVariant2Type))
                 {
-                    return new global::Spotify.JsonConverters.EpisodeBaseReleaseDatePrecisionJsonConverter();
+                    return new global::Spotify.JsonConverters.EpisodeBaseVariant2TypeJsonConverter();
                 }
 
-                if (typeToConvert == typeof(global::Spotify.EpisodeBaseReleaseDatePrecision?))
+                if (typeToConvert == typeof(global::Spotify.EpisodeBaseVariant2Type?))
                 {
-                    return new global::Spotify.JsonConverters.EpisodeBaseReleaseDatePrecisionNullableJsonConverter();
+                    return new global::Spotify.JsonConverters.EpisodeBaseVariant2TypeNullableJsonConverter();
                 }
 
-                if (typeToConvert == typeof(global::Spotify.EpisodeBaseType))
+                if (typeToConvert == typeof(global::Spotify.EpisodeFieldsReleaseDatePrecision))
                 {
-                    return new global::Spotify.JsonConverters.EpisodeBaseTypeJsonConverter();
+                    return new global::Spotify.JsonConverters.EpisodeFieldsReleaseDatePrecisionJsonConverter();
                 }
 
-                if (typeToConvert == typeof(global::Spotify.EpisodeBaseType?))
+                if (typeToConvert == typeof(global::Spotify.EpisodeFieldsReleaseDatePrecision?))
                 {
-                    return new global::Spotify.JsonConverters.EpisodeBaseTypeNullableJsonConverter();
+                    return new global::Spotify.JsonConverters.EpisodeFieldsReleaseDatePrecisionNullableJsonConverter();
                 }
 
                 if (typeToConvert == typeof(global::Spotify.ShowBaseType))
@@ -431,6 +513,76 @@ namespace Spotify
                 if (typeToConvert == typeof(global::Spotify.SearchIncludeExternal?))
                 {
                     return new global::Spotify.JsonConverters.SearchIncludeExternalNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Spotify.SearchResponseBestMatchItemType))
+                {
+                    return new global::Spotify.JsonConverters.SearchResponseBestMatchItemTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Spotify.SearchResponseBestMatchItemType?))
+                {
+                    return new global::Spotify.JsonConverters.SearchResponseBestMatchItemTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Spotify.SearchResponseBestMatchItemType2))
+                {
+                    return new global::Spotify.JsonConverters.SearchResponseBestMatchItemType2JsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Spotify.SearchResponseBestMatchItemType2?))
+                {
+                    return new global::Spotify.JsonConverters.SearchResponseBestMatchItemType2NullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Spotify.SearchResponseBestMatchItemType3))
+                {
+                    return new global::Spotify.JsonConverters.SearchResponseBestMatchItemType3JsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Spotify.SearchResponseBestMatchItemType3?))
+                {
+                    return new global::Spotify.JsonConverters.SearchResponseBestMatchItemType3NullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Spotify.SearchResponseBestMatchItemType4))
+                {
+                    return new global::Spotify.JsonConverters.SearchResponseBestMatchItemType4JsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Spotify.SearchResponseBestMatchItemType4?))
+                {
+                    return new global::Spotify.JsonConverters.SearchResponseBestMatchItemType4NullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Spotify.SearchResponseBestMatchItemType5))
+                {
+                    return new global::Spotify.JsonConverters.SearchResponseBestMatchItemType5JsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Spotify.SearchResponseBestMatchItemType5?))
+                {
+                    return new global::Spotify.JsonConverters.SearchResponseBestMatchItemType5NullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Spotify.SearchResponseBestMatchItemType6))
+                {
+                    return new global::Spotify.JsonConverters.SearchResponseBestMatchItemType6JsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Spotify.SearchResponseBestMatchItemType6?))
+                {
+                    return new global::Spotify.JsonConverters.SearchResponseBestMatchItemType6NullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Spotify.SearchResponseBestMatchItemType7))
+                {
+                    return new global::Spotify.JsonConverters.SearchResponseBestMatchItemType7JsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Spotify.SearchResponseBestMatchItemType7?))
+                {
+                    return new global::Spotify.JsonConverters.SearchResponseBestMatchItemType7NullableJsonConverter();
                 }
                 throw new global::System.NotSupportedException($"No generated enum converter is registered for '{typeToConvert}'.");
             }

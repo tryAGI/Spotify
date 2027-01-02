@@ -13,38 +13,38 @@ namespace Spotify
         ///
         /// </summary>
 #if NET6_0_OR_GREATER
-        public global::Spotify.TrackObject? Track { get; init; }
+        public global::Spotify.TrackObject? TrackObject { get; init; }
 #else
-        public global::Spotify.TrackObject? Track { get; }
+        public global::Spotify.TrackObject? TrackObject { get; }
 #endif
 
         /// <summary>
         ///
         /// </summary>
 #if NET6_0_OR_GREATER
-        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(Track))]
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(TrackObject))]
 #endif
-        public bool IsTrack => Track != null;
+        public bool IsTrackObject => TrackObject != null;
 
         /// <summary>
         ///
         /// </summary>
-        public bool TryPickTrack(
+        public bool TryPickTrackObject(
 #if NET6_0_OR_GREATER
             [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
 #endif
             out global::Spotify.TrackObject? value)
         {
-            value = Track;
-            return IsTrack;
+            value = TrackObject;
+            return IsTrackObject;
         }
 
         /// <summary>
         ///
         /// </summary>
-        public global::Spotify.TrackObject PickTrack() => Track is { } value
+        public global::Spotify.TrackObject PickTrackObject() => TrackObject is { } value
             ? value
-            : throw new global::System.InvalidOperationException($"Expected union variant 'Track' but the value was {ToString()}.");
+            : throw new global::System.InvalidOperationException($"Expected union variant 'TrackObject' but the value was {ToString()}.");
 
         /// <summary>
         ///
@@ -90,20 +90,20 @@ namespace Spotify
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator global::Spotify.TrackObject?(CurrentlyPlaying @this) => @this.Track;
+        public static implicit operator global::Spotify.TrackObject?(CurrentlyPlaying @this) => @this.TrackObject;
 
         /// <summary>
         ///
         /// </summary>
         public CurrentlyPlaying(global::Spotify.TrackObject? value)
         {
-            Track = value;
+            TrackObject = value;
         }
 
         /// <summary>
         ///
         /// </summary>
-        public static CurrentlyPlaying FromTrack(global::Spotify.TrackObject? value) => new CurrentlyPlaying(value);
+        public static CurrentlyPlaying FromTrackObject(global::Spotify.TrackObject? value) => new CurrentlyPlaying(value);
 
         /// <summary>
         ///
@@ -132,11 +132,11 @@ namespace Spotify
         ///
         /// </summary>
         public CurrentlyPlaying(
-            global::Spotify.TrackObject? track,
+            global::Spotify.TrackObject? trackObject,
             global::Spotify.EpisodeObject? episodeObject
             )
         {
-            Track = track;
+            TrackObject = trackObject;
             EpisodeObject = episodeObject;
         }
 
@@ -145,14 +145,14 @@ namespace Spotify
         /// </summary>
         public object? Object =>
             EpisodeObject as object ??
-            Track as object
+            TrackObject as object
             ;
 
         /// <summary>
         ///
         /// </summary>
         public override string? ToString() =>
-            Track?.ToString() ??
+            TrackObject?.ToString() ??
             EpisodeObject?.ToString()
             ;
 
@@ -161,14 +161,14 @@ namespace Spotify
         /// </summary>
         public bool Validate()
         {
-            return IsTrack && !IsEpisodeObject || !IsTrack && IsEpisodeObject;
+            return IsTrackObject && !IsEpisodeObject || !IsTrackObject && IsEpisodeObject;
         }
 
         /// <summary>
         ///
         /// </summary>
         public TResult? Match<TResult>(
-            global::System.Func<global::Spotify.TrackObject, TResult>? track = null,
+            global::System.Func<global::Spotify.TrackObject?, TResult>? trackObject = null,
             global::System.Func<global::Spotify.EpisodeObject?, TResult>? episodeObject = null,
             bool validate = true)
         {
@@ -177,9 +177,9 @@ namespace Spotify
                 Validate();
             }
 
-            if (Track is { } __value0 && track != null)
+            if (TrackObject is { } __value0 && trackObject != null)
             {
-                return track(__value0);
+                return trackObject(__value0);
             }
             else if (EpisodeObject is { } __value1 && episodeObject != null)
             {
@@ -193,7 +193,7 @@ namespace Spotify
         ///
         /// </summary>
         public void Match(
-            global::System.Action<global::Spotify.TrackObject>? track = null,
+            global::System.Action<global::Spotify.TrackObject?>? trackObject = null,
 
             global::System.Action<global::Spotify.EpisodeObject?>? episodeObject = null,
             bool validate = true)
@@ -203,9 +203,9 @@ namespace Spotify
                 Validate();
             }
 
-            if (Track is { } __value0)
+            if (TrackObject is { } __value0)
             {
-                track?.Invoke(__value0);
+                trackObject?.Invoke(__value0);
             }
             else if (EpisodeObject is { } __value1)
             {
@@ -217,7 +217,7 @@ namespace Spotify
         ///
         /// </summary>
         public void Switch(
-            global::System.Action<global::Spotify.TrackObject>? track = null,
+            global::System.Action<global::Spotify.TrackObject?>? trackObject = null,
             global::System.Action<global::Spotify.EpisodeObject?>? episodeObject = null,
             bool validate = true)
         {
@@ -226,9 +226,9 @@ namespace Spotify
                 Validate();
             }
 
-            if (Track is { } __value0)
+            if (TrackObject is { } __value0)
             {
-                track?.Invoke(__value0);
+                trackObject?.Invoke(__value0);
             }
             else if (EpisodeObject is { } __value1)
             {
@@ -243,7 +243,7 @@ namespace Spotify
         {
             var fields = new object?[]
             {
-                Track,
+                TrackObject,
                 typeof(global::Spotify.TrackObject),
                 EpisodeObject,
                 typeof(global::Spotify.EpisodeObject),
@@ -263,7 +263,7 @@ namespace Spotify
         public bool Equals(CurrentlyPlaying other)
         {
             return
-                global::System.Collections.Generic.EqualityComparer<global::Spotify.TrackObject?>.Default.Equals(Track, other.Track) &&
+                global::System.Collections.Generic.EqualityComparer<global::Spotify.TrackObject?>.Default.Equals(TrackObject, other.TrackObject) &&
                 global::System.Collections.Generic.EqualityComparer<global::Spotify.EpisodeObject?>.Default.Equals(EpisodeObject, other.EpisodeObject)
                 ;
         }

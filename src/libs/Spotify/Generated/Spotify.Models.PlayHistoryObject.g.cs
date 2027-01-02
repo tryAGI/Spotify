@@ -12,6 +12,7 @@ namespace Spotify
         /// The track the user listened to.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("track")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Spotify.JsonConverters.TrackObjectJsonConverter))]
         public global::Spotify.TrackObject? Track { get; set; }
 
         /// <summary>
@@ -21,10 +22,11 @@ namespace Spotify
         public global::System.DateTime? PlayedAt { get; set; }
 
         /// <summary>
-        /// The context the track was played from.
+        /// The context the track was played from, or `null` if unavailable.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("context")]
-        public global::Spotify.ContextObject? Context { get; set; }
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Spotify.JsonConverters.OneOfJsonConverter<global::Spotify.ContextObject, object>))]
+        public global::Spotify.OneOf<global::Spotify.ContextObject, object>? Context { get; set; }
 
         /// <summary>
         /// Raw JSON properties that are not explicitly defined in the schema
@@ -42,7 +44,7 @@ namespace Spotify
         /// The date and time the track was played.
         /// </param>
         /// <param name="context">
-        /// The context the track was played from.
+        /// The context the track was played from, or `null` if unavailable.
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
@@ -50,7 +52,7 @@ namespace Spotify
         public PlayHistoryObject(
             global::Spotify.TrackObject? track,
             global::System.DateTime? playedAt,
-            global::Spotify.ContextObject? context)
+            global::Spotify.OneOf<global::Spotify.ContextObject, object>? context)
         {
             this.Track = track;
             this.PlayedAt = playedAt;

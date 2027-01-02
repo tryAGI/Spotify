@@ -1,6 +1,4 @@
 
-#pragma warning disable CS0618 // Type or member is obsolete
-
 #nullable enable
 
 namespace Spotify
@@ -15,21 +13,6 @@ namespace Spotify
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("external_urls")]
         public global::Spotify.ExternalUrlObject? ExternalUrls { get; set; }
-
-        /// <summary>
-        /// Information about the followers of the artist.
-        /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("followers")]
-        public global::Spotify.FollowersObject? Followers { get; set; }
-
-        /// <summary>
-        /// A list of the genres the artist is associated with. If not yet classified, the array is empty.<br/>
-        /// Example: [Prog rock, Grunge]
-        /// </summary>
-        /// <example>[Prog rock, Grunge]</example>
-        [global::System.Text.Json.Serialization.JsonPropertyName("genres")]
-        [global::System.Obsolete("This property marked as deprecated.")]
-        public global::System.Collections.Generic.IList<string>? Genres { get; set; }
 
         /// <summary>
         /// A link to the Web API endpoint providing full details of the artist.
@@ -54,13 +37,6 @@ namespace Spotify
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("name")]
         public string? Name { get; set; }
-
-        /// <summary>
-        /// The popularity of the artist. The value will be between 0 and 100, with 100 being the most popular. The artist's popularity is calculated from the popularity of all the artist's tracks.
-        /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("popularity")]
-        [global::System.Obsolete("This property marked as deprecated.")]
-        public int? Popularity { get; set; }
 
         /// <summary>
         /// The object type.

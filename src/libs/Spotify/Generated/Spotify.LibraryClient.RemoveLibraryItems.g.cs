@@ -38,7 +38,7 @@ namespace Spotify
 
         /// <summary>
         /// Remove Items from Library<br/>
-        /// Remove one or more items from the current user's library. Accepts Spotify URIs for tracks, albums, episodes, shows, audiobooks, users, and playlists.
+        /// Remove one or more items from the current user's library. Tracks, albums, episodes, shows, and audiobooks require `user-library-modify`; artists and users require `user-follow-modify`; playlists require `playlist-modify-public`. A mixed request requires every scope that applies to its URIs.
         /// </summary>
         /// <param name="uris">
         /// A comma-separated list of [Spotify URIs](/documentation/web-api/concepts/spotify-uris-ids). Maximum: 40 URIs.<br/>
@@ -48,6 +48,7 @@ namespace Spotify
         /// - `spotify:episode:{id}`<br/>
         /// - `spotify:show:{id}`<br/>
         /// - `spotify:audiobook:{id}`<br/>
+        /// - `spotify:artist:{id}`<br/>
         /// - `spotify:user:{id}`<br/>
         /// - `spotify:playlist:{id}`<br/>
         /// Example: spotify:track:7a3LWj5xSFhFRYmztS8wgK,spotify:album:4aawyAB9vmqN3uQ7FjRGTy
@@ -68,7 +69,7 @@ namespace Spotify
         }
         /// <summary>
         /// Remove Items from Library<br/>
-        /// Remove one or more items from the current user's library. Accepts Spotify URIs for tracks, albums, episodes, shows, audiobooks, users, and playlists.
+        /// Remove one or more items from the current user's library. Tracks, albums, episodes, shows, and audiobooks require `user-library-modify`; artists and users require `user-follow-modify`; playlists require `playlist-modify-public`. A mixed request requires every scope that applies to its URIs.
         /// </summary>
         /// <param name="uris">
         /// A comma-separated list of [Spotify URIs](/documentation/web-api/concepts/spotify-uris-ids). Maximum: 40 URIs.<br/>
@@ -78,6 +79,7 @@ namespace Spotify
         /// - `spotify:episode:{id}`<br/>
         /// - `spotify:show:{id}`<br/>
         /// - `spotify:audiobook:{id}`<br/>
+        /// - `spotify:artist:{id}`<br/>
         /// - `spotify:user:{id}`<br/>
         /// - `spotify:playlist:{id}`<br/>
         /// Example: spotify:track:7a3LWj5xSFhFRYmztS8wgK,spotify:album:4aawyAB9vmqN3uQ7FjRGTy
@@ -202,7 +204,7 @@ namespace Spotify
                     {
                         __response = await HttpClient.SendAsync(
                 request: __httpRequest,
-                completionOption: global::System.Net.Http.HttpCompletionOption.ResponseContentRead,
+                completionOption: global::Spotify.AutoSDKRequestOptionsSupport.GetCompletionOption(clientOptions: Options, requestOptions: requestOptions, fallbackValue: global::System.Net.Http.HttpCompletionOption.ResponseContentRead),
                 cancellationToken: __effectiveCancellationToken).ConfigureAwait(false);
                     }
                     catch (global::System.Net.Http.HttpRequestException __exception)
@@ -243,6 +245,26 @@ namespace Spotify
                             retryDelay: __retryDelay,
                             cancellationToken: __effectiveCancellationToken).ConfigureAwait(false);
                         continue;
+                    }
+
+                    if (__response != null &&
+                        (requestOptions?.OnResponseHeadersAsync is not null ||
+                         Options.OnResponseHeadersAsync is not null))
+                    {
+                        try
+                        {
+                            await global::Spotify.AutoSDKRequestOptionsSupport.OnResponseHeadersAsync(
+                                clientOptions: Options,
+                                requestOptions: requestOptions,
+                                response: __response,
+                                cancellationToken: __effectiveCancellationToken).ConfigureAwait(false);
+                        }
+                        catch
+                        {
+                            __response.Dispose();
+                            __response = null;
+                            throw;
+                        }
                     }
 
                     if (__response != null &&

@@ -66,12 +66,6 @@ namespace Spotify
         public bool? IsPlayable { get; set; }
 
         /// <summary>
-        /// Part of the response when [Track Relinking](/documentation/web-api/concepts/track-relinking/) is applied and is only part of the response if the track linking, in fact, exists. The requested track has been replaced with a different track. The track in the `linked_from` object contains information about the originally requested track.
-        /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("linked_from")]
-        public global::Spotify.LinkedTrackObject? LinkedFrom { get; set; }
-
-        /// <summary>
         /// Included in the response when a content restriction is applied.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("restrictions")]
@@ -82,13 +76,6 @@ namespace Spotify
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("name")]
         public string? Name { get; set; }
-
-        /// <summary>
-        /// A URL to a 30 second preview (MP3 format) of the track.
-        /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("preview_url")]
-        [global::System.Obsolete("This property marked as deprecated.")]
-        public string? PreviewUrl { get; set; }
 
         /// <summary>
         /// The number of the track. If an album has several discs, the track number is the number on the specified disc.

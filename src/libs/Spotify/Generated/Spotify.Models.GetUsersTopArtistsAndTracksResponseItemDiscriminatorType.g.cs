@@ -12,10 +12,6 @@ namespace Spotify
         ///
         /// </summary>
         Artist,
-        /// <summary>
-        ///
-        /// </summary>
-        Track,
     }
 
     /// <summary>
@@ -31,7 +27,6 @@ namespace Spotify
             return value switch
             {
                 GetUsersTopArtistsAndTracksResponseItemDiscriminatorType.Artist => "artist",
-                GetUsersTopArtistsAndTracksResponseItemDiscriminatorType.Track => "track",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
             };
         }
@@ -43,7 +38,6 @@ namespace Spotify
             return value switch
             {
                 "artist" => GetUsersTopArtistsAndTracksResponseItemDiscriminatorType.Artist,
-                "track" => GetUsersTopArtistsAndTracksResponseItemDiscriminatorType.Track,
                 _ => null,
             };
         }
